@@ -1,28 +1,43 @@
+import { Clock, Lock, UserRound } from "lucide-react";
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/page-header";
-import { ButtonLink } from "@/components/ui/button";
+import { QuoteWizard } from "@/components/quote/quote-wizard";
 import { Container } from "@/components/ui/layout";
+import { site } from "@/content/site";
 
-// Page provisoire : remplacée par le configurateur au jalon 3.
 export const metadata: Metadata = {
-  title: "Devis en ligne",
-  robots: { index: false },
+  title: "Devis en ligne : estimez le prix de votre site en 2 minutes",
+  description:
+    "Configurez votre projet de site internet en quelques clics et obtenez immédiatement une fourchette de prix. Devis ferme gratuit sous 48 h, sans engagement.",
+  alternates: { canonical: "/devis" },
 };
+
+const trust = [
+  { icon: Clock, text: "2 minutes" },
+  { icon: Lock, text: "Gratuit et sans engagement" },
+  { icon: UserRound, text: `Réponse personnelle sous ${site.promises.responseTime}` },
+];
 
 export default function DevisPage() {
   return (
-    <>
-      <PageHeader
-        crumb="Devis en ligne"
-        eyebrow="Devis en ligne"
-        title="Le configurateur arrive très bientôt"
-        intro="En attendant, décrivez votre projet en quelques lignes : je vous réponds avec une estimation sous 48 h ouvrées."
-      />
-      <Container className="py-section">
-        <ButtonLink href="/contact" size="lg">
-          Décrire mon projet
-        </ButtonLink>
+    <div className="pb-section">
+      <div className="border-b border-line">
+        <Container className="py-8 sm:py-12">
+          <h1 className="font-display text-[clamp(1.75rem,1.4rem+1.5vw,2.5rem)] leading-tight text-ink">
+            Votre devis en 2 minutes
+          </h1>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
+            {trust.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2">
+                <Icon aria-hidden="true" className="size-4 text-primary" />
+                {text}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </div>
+      <Container className="pt-8 sm:pt-12">
+        <QuoteWizard />
       </Container>
-    </>
+    </div>
   );
 }
