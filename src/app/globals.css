@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  DESIGN TOKENS — « Atelier normand »
+ *  Source de vérité unique : variables CSS (runtime, thèmes)
+ *  exposées à Tailwind via @theme inline (classes utilitaires).
+ *  Contrastes vérifiés WCAG 2.1 AA (voir README > Design system).
+ * ─────────────────────────────────────────────────────────────
+ */
+
+:root {
+  /* Surfaces */
+  --paper: #f8f6f1; /* fond principal, papier chaud */
+  --surface: #ffffff; /* cartes, champs */
+  --surface-2: #efebe3; /* bandeaux, zones en retrait */
+  --ink-block: #14171c; /* sections inversées (CTA final, footer) */
+
+  /* Texte */
+  --ink: #14171c; /* 16.6:1 sur paper */
+  --ink-muted: #535a64; /* 6.4:1 sur paper */
+  --ink-subtle: #6a707a; /* 4.6:1 sur paper — petits textes secondaires uniquement */
+  --ink-inverse: #f8f6f1;
+  --ink-inverse-muted: #c9cdd3; /* 11.2:1 sur ink-block */
+
+  /* Marque */
+  --primary: #0f5b53; /* vert Seine — 7.4:1 sur paper, texte blanc 7.9:1 */
+  --primary-hover: #0b4741;
+  --primary-soft: #e2eeeb;
+  --on-primary: #ffffff;
+  --accent: #b4441b; /* brique — 5.1:1 sur paper, usage ponctuel */
+  --accent-strong: #9a3a17;
+  --accent-soft: #f7e7de;
+
+  /* Lignes */
+  --line: #e3ded4; /* séparateurs décoratifs */
+  --line-strong: #8e8678; /* bordures de champs : 3.3:1 (composants UI) */
+
+  /* États */
+  --success: #1e7a46;
+  --success-soft: #e3f2e8;
+  --danger: #b42318;
+  --danger-soft: #fbe9e7;
+  --warning: #8a5a00;
+  --warning-soft: #fdf1d8;
+
+  --focus: #0f5b53;
+
+  /* Ombres : douces, teintées encre, en couches */
+  --elev-xs: 0 1px 2px rgb(20 23 28 / 0.05);
+  --elev-sm: 0 1px 2px rgb(20 23 28 / 0.04), 0 4px 12px -6px rgb(20 23 28 / 0.1);
+  --elev-md: 0 1px 2px rgb(20 23 28 / 0.04), 0 12px 32px -16px rgb(20 23 28 / 0.18);
+  --elev-lg: 0 2px 4px rgb(20 23 28 / 0.04), 0 24px 56px -24px rgb(20 23 28 / 0.28);
+
+  color-scheme: light;
+}
+
+/* Mode sombre — tokens prêts, activé via data-theme="dark" (sélecteur ajouté au jalon 6) */
+:root[data-theme="dark"] {
+  --paper: #0f1214;
+  --surface: #181c1f;
+  --surface-2: #1f2427;
+  --ink-block: #0a0c0d;
+  --ink: #eceae4;
+  --ink-muted: #a3a9b1;
+  --ink-subtle: #8d949c;
+  --ink-inverse: #eceae4;
+  --ink-inverse-muted: #a3a9b1;
+  --primary: #5fc4b4;
+  --primary-hover: #7fd3c5;
+  --primary-soft: #16302c;
+  --on-primary: #06201c;
+  --accent: #f08a5d;
+  --accent-strong: #f4a17c;
+  --accent-soft: #33201a;
+  --line: #2a3033;
+  --line-strong: #69716f;
+  --success: #5cc98a;
+  --success-soft: #12291c;
+  --danger: #ff8a7a;
+  --danger-soft: #34160f;
+  --warning: #f2c26b;
+  --warning-soft: #2e2410;
+  --focus: #5fc4b4;
+  --elev-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elev-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 12px -6px rgb(0 0 0 / 0.5);
+  --elev-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --elev-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 56px -24px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* Couleurs → bg-paper, text-ink, border-line, etc. */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink-block: var(--ink-block);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-ink-inverse-muted: var(--ink-inverse-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-focus: var(--focus);
+
+  /* Typographie */
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Échelle fluide (mobile → desktop) */
+  --text-display: clamp(2.5rem, 1.55rem + 4.2vw, 4.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+  --text-h2: clamp(1.875rem, 1.35rem + 2.2vw, 3.125rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  /* Rayons */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  /* Ombres */
+  --shadow-xs: var(--elev-xs);
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+
+  /* Mise en page */
+  --container-site: 72rem;
+  --container-prose: 42rem;
+  --spacing-section: clamp(4rem, 2.75rem + 5vw, 7.5rem);
+  --spacing-tap: 2.75rem; /* 44px — zone tactile minimale */
+
+  /* Animations */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem; /* ancres sous le header sticky */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--ink);
+  }
+
+  /* Focus visible, net et cohérent partout (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  [data-surface="inverse"] :focus-visible {
+    outline-color: var(--ink-inverse);
+  }
+}
+
+@layer utilities {
+  /* Soulignement « coup de crayon » pour les mots-clés du hero */
+  .mark-underline {
+    background-image: linear-gradient(
+      transparent 62%,
+      color-mix(in oklab, var(--accent) 22%, transparent) 62%,
+      color-mix(in oklab, var(--accent) 22%, transparent) 92%,
+      transparent 92%
+    );
+    padding-inline: 0.08em;
+    margin-inline: -0.08em;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Apparition au scroll : CSS pur (zéro JS), uniquement si supporté et si l'utilisateur accepte les animations */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--success) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-dot {
+    animation: pulse-dot 2.4s var(--ease-out-soft) infinite;
+  }
+}
