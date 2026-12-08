@@ -125,6 +125,9 @@
   --text-display: clamp(2.5rem, 1.55rem + 4.2vw, 4.75rem);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.025em;
+  --text-h1: clamp(2.25rem, 1.55rem + 3vw, 3.875rem);
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.022em;
   --text-h2: clamp(1.875rem, 1.35rem + 2.2vw, 3.125rem);
   --text-h2--line-height: 1.1;
   --text-h2--letter-spacing: -0.02em;
@@ -247,18 +250,67 @@
   }
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 45%, transparent);
+@layer components {
+  /* Texte long (pages juridiques, à propos) : rythme typographique confortable */
+  .prose-site {
+    max-width: var(--container-prose);
+    color: var(--ink-muted);
   }
-  50% {
-    box-shadow: 0 0 0 6px color-mix(in oklab, var(--success) 0%, transparent);
+  .prose-site > * + *,
+  .prose-site > section > * + * {
+    margin-top: 1.1em;
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .pulse-dot {
-    animation: pulse-dot 2.4s var(--ease-out-soft) infinite;
+  .prose-site h2 {
+    margin-top: 2.6em;
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .prose-site h3 {
+    margin-top: 1.8em;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .prose-site h2 + *,
+  .prose-site h3 + * {
+    margin-top: 0.6em;
+  }
+  .prose-site ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .prose-site li + li {
+    margin-top: 0.4em;
+  }
+  .prose-site li::marker {
+    color: var(--line-strong);
+  }
+  .prose-site strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .prose-site a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .prose-site table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-site th,
+  .prose-site td {
+    border-bottom: 1px solid var(--line);
+    padding: 0.65rem 0.75rem 0.65rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-site th {
+    color: var(--ink);
+    font-weight: 600;
   }
 }

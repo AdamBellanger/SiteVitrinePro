@@ -1,4 +1,4 @@
-import { AppWindow, Monitor, Network, RefreshCw, ShieldCheck, ShoppingBag, type LucideIcon } from "lucide-react";
+import { AppWindow, Monitor, RefreshCw, ShieldCheck, ShoppingBag, type LucideIcon } from "lucide-react";
 import type { ServiceIcon as ServiceIconName } from "@/content/services";
 
 const icons: Record<ServiceIconName, LucideIcon> = {
@@ -7,7 +7,6 @@ const icons: Record<ServiceIconName, LucideIcon> = {
   shop: ShoppingBag,
   refresh: RefreshCw,
   shield: ShieldCheck,
-  network: Network,
 };
 
 export function ServiceIcon({ name, className }: { name: ServiceIconName; className?: string }) {

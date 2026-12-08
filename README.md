@@ -24,7 +24,12 @@ npm run lint
 | Réalisations                             | `src/content/projects.ts`                |
 | Avis clients (vrais avis uniquement)     | `src/content/testimonials.ts`            |
 | FAQ                                      | `src/content/faq.ts`                     |
+| Page Tarifs (inclus / non inclus, FAQ)   | `src/content/tarifs.ts`                  |
+| Page À propos (parcours, photo, valeurs) | `src/content/about.ts`                   |
+| Mentions légales, CGV, confidentialité   | `src/app/<page>/page.tsx` + `site.ts`    |
 | Couleurs, typographie, rayons, ombres    | `src/app/globals.css` (design tokens)    |
+
+**Liste de tout ce qu'il reste à renseigner : [TODO.md](TODO.md).**
 
 Les contenus marqués `{{À COMPLÉTER}}` avec `draft: true` sont visibles en développement et **masqués en production** (forcer l'affichage : `SHOW_DRAFTS=true`).
 

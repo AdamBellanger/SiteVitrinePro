@@ -14,4 +14,4 @@ export const legalNav: NavItem[] = [
   { href: "/confidentialite", label: "Confidentialité" },
 ];
 
-export const primaryCta = { href: "/devis", label: "Obtenir mon devis gratuit", short: "Mon devis" };
+export const primaryCta = { href: "/devis", label: "Obtenir mon devis gratuit", short: "Devis gratuit" };

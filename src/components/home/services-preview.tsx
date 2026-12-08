@@ -13,8 +13,8 @@ export function ServicesPreview() {
         <SectionHeader
           id="services-title"
           eyebrow="Services"
-          title="Du site vitrine au réseau de votre bureau"
-          intro="Un seul interlocuteur pour votre présence en ligne et votre installation informatique."
+          title="Du site vitrine à l'application sur mesure"
+          intro="Un seul interlocuteur pour créer votre site, le faire évoluer et s'en occuper au quotidien."
         />
         <Link
           href="/services"
@@ -53,6 +53,21 @@ export function ServicesPreview() {
             </Link>
           </li>
         ))}
+        <li className="reveal">
+          <Link
+            href="/devis"
+            className="group flex h-full flex-col justify-between rounded-lg border border-dashed border-line-strong/50 p-6 transition-colors duration-300 hover:border-primary hover:bg-surface"
+          >
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Vous hésitez ?</p>
+              <p className="mt-3 font-display text-h3 text-ink">Décrivez votre projet, je vous oriente vers la bonne formule.</p>
+            </div>
+            <p className="mt-8 flex items-center justify-between border-t border-line pt-4 text-sm font-semibold text-primary">
+              Estimer mon projet
+              <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </p>
+          </Link>
+        </li>
       </ul>
     </Section>
   );

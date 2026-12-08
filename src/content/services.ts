@@ -1,6 +1,6 @@
 import { getProjectType, type ProjectTypeId } from "@/config/pricing.config";
 
-export type ServiceIcon = "monitor" | "app" | "shop" | "refresh" | "shield" | "network";
+export type ServiceIcon = "monitor" | "app" | "shop" | "refresh" | "shield";
 
 export type Service = {
   id: ProjectTypeId;
@@ -109,23 +109,6 @@ const content: ServiceContent[] = [
       "Sans engagement de durée, résiliable chaque mois",
     ],
   },
-  {
-    id: "telecom",
-    icon: "network",
-    title: "Téléphonie & réseau pour entreprises",
-    summary: "Standard téléphonique, Wi-Fi et réseau de bureau installés proprement et expliqués simplement.",
-    forWho: [
-      "TPE et commerces qui s'installent ou déménagent",
-      "Bureaux où le Wi-Fi coupe et où les appels se perdent",
-      "Cabinets et agences qui veulent travailler à distance en sécurité",
-    ],
-    youGet: [
-      "Un diagnostic de votre installation actuelle (sur place en Normandie, à distance ailleurs)",
-      "Un standard téléphonique moderne (téléphonie IP)",
-      "Un Wi-Fi qui couvre vos locaux, avec accès invités séparé",
-      "Un plan de votre réseau et une fiche « que faire si ça ne marche plus »",
-    ],
-  },
 ];
 
 /** Services enrichis avec les prix et délais de pricing.config.ts */
@@ -133,3 +116,13 @@ export const services: Service[] = content.map((s) => {
   const type = getProjectType(s.id);
   return { ...s, fromPrice: type.base, billing: type.billing, leadTime: type.leadTime };
 });
+
+/** Inclus dans toutes les créations de site (affiché sur la page Services) */
+export const includedEverywhere = [
+  { title: "Adapté au téléphone", text: "Conçu d'abord pour le mobile, parfait aussi sur tablette et ordinateur." },
+  { title: "Rapide", text: "Pages légères qui s'affichent vite, même avec une connexion moyenne." },
+  { title: "Sécurisé", text: "Connexion chiffrée (HTTPS) et bonnes pratiques de sécurité." },
+  { title: "Visible sur Google", text: "Titres, descriptions et structure pensés pour le référencement." },
+  { title: "Accessible", text: "Lisible et utilisable par tous, y compris les personnes en situation de handicap." },
+  { title: "À votre nom", text: "Domaine, accès et code source vous appartiennent. Aucune dépendance." },
+];

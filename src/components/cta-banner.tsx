@@ -21,10 +21,6 @@ export function CtaBanner({
           data-surface="inverse"
           className="relative overflow-hidden rounded-xl bg-ink-block px-6 py-14 text-ink-inverse sm:px-12 sm:py-16 lg:px-16"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_55%,transparent),transparent)] opacity-70"
-          />
           <div className="relative grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 id="cta-title" className="text-h2">

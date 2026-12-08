@@ -6,5 +6,3 @@
  */
 export const showDrafts =
   process.env.NODE_ENV !== "production" || process.env.SHOW_DRAFTS === "true";
-
-export const TODO = "{{À COMPLÉTER}}";

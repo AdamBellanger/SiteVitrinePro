@@ -4,14 +4,16 @@ import { site } from "./site";
 const deposit = Math.round(pricingConfig.depositRate * 100);
 
 export const hero = {
-  availability: {
-    short: "Disponible · Partout en France",
-    long: "Disponible pour de nouveaux projets · Partout en France",
-  },
+  eyebrow: `Développeur web freelance · Basé à ${site.location.city}, clients dans toute la France`,
   /** La promesse, en une phrase. Les mots entre [crochets] sont soulignés. */
   title: "Un site professionnel qui donne envie de [vous appeler].",
   lead: `Je suis Adam, développeur web basé à ${site.location.city}. Je crée des sites et des outils en ligne pour les artisans, commerçants, TPE et associations de toute la France, avec un prix annoncé dès le départ et un seul interlocuteur du début à la fin.`,
-  reassurance: ["Estimation immédiate", `Devis ferme sous ${site.promises.responseTime}`, "Gratuit et sans engagement"],
+  /** Trois engagements affichés sous le bouton (valeur courte + explication) */
+  commitments: [
+    { value: "2 min", label: "pour une estimation" },
+    { value: site.promises.responseTime, label: "pour un devis ferme" },
+    { value: "0 €", label: "devis sans engagement" },
+  ],
 };
 
 export const benefits = [

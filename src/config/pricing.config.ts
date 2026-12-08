@@ -16,8 +16,7 @@ export type ProjectTypeId =
   | "application"
   | "ecommerce"
   | "refonte"
-  | "maintenance"
-  | "telecom";
+  | "maintenance";
 
 export type Billing = "one-off" | "monthly";
 
@@ -63,6 +62,9 @@ export type DeadlineOption = {
 export type PricingConfig = {
   currency: "EUR";
   depositRate: number;
+  hourlyRate: number;
+  includedRevisions: number;
+  warrantyDays: number;
   quoteValidityDays: number;
   range: { low: number; high: number; roundTo: number };
   projectTypes: ProjectType[];
@@ -79,6 +81,12 @@ export const pricingConfig: PricingConfig = {
 
   /** Acompte demandé à la signature */
   depositRate: 0.3,
+  /** Tarif horaire des travaux hors devis (retouches supplémentaires, évolutions) — {{À COMPLÉTER}} */
+  hourlyRate: 45,
+  /** Séries de retouches incluses à chaque étape (maquette, version finale) */
+  includedRevisions: 2,
+  /** Correction gratuite des anomalies après la mise en ligne, en jours — {{À COMPLÉTER}} à confirmer */
+  warrantyDays: 30,
   /** Validité du devis PDF */
   quoteValidityDays: 30,
   /** Fourchette affichée autour du total calculé (jamais un prix « faussement précis ») */
@@ -124,14 +132,6 @@ export const pricingConfig: PricingConfig = {
       base: 39,
       billing: "monthly",
       leadTime: "Mise en place sous 1 semaine",
-    },
-    {
-      id: "telecom",
-      label: "Téléphonie & réseau",
-      description: "Standard téléphonique, Wi-Fi et réseau de bureau qui fonctionnent, tout simplement.",
-      base: 350,
-      billing: "one-off",
-      leadTime: "1 à 2 semaines",
     },
   ],
 
@@ -245,35 +245,7 @@ export const pricingConfig: PricingConfig = {
       price: 15,
       appliesTo: ["maintenance"],
     },
-    // — Téléphonie & réseau —
-    {
-      id: "voip",
-      label: "Standard téléphonique",
-      help: "Un numéro pro, une musique d'attente, la redirection vers votre portable : vos appels ne se perdent plus.",
-      price: 450,
-      appliesTo: ["telecom"],
-    },
-    {
-      id: "wifi",
-      label: "Wi-Fi pro (bureaux + invités)",
-      help: "Un Wi-Fi qui couvre tous vos locaux, avec un accès séparé et sécurisé pour vos visiteurs.",
-      price: 350,
-      appliesTo: ["telecom"],
-    },
-    {
-      id: "cabling",
-      label: "Câblage et baie réseau",
-      help: "Tirage de câbles, prises réseau et armoire de brassage rangée proprement.",
-      price: 600,
-      appliesTo: ["telecom"],
-    },
-    {
-      id: "remote-access",
-      label: "Accès à distance sécurisé",
-      help: "Travailler de chez vous sur les fichiers du bureau, en toute sécurité (VPN).",
-      price: 300,
-      appliesTo: ["telecom"],
-    },
+
   ],
 
   contentStepFor: ["vitrine", "application", "ecommerce", "refonte"],

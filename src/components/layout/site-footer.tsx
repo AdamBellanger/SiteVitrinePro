@@ -22,7 +22,7 @@ export function SiteFooter() {
         <div className="max-w-xs">
           <Logo inverse />
           <p className="mt-5 text-sm leading-relaxed text-ink-inverse-muted">
-            Développeur web et technicien réseau indépendant, basé à {site.location.city}. Je travaille avec
+            Développeur web indépendant, basé à {site.location.city}. Je travaille avec
             des clients partout en France, directement, du premier échange à la mise en ligne.
           </p>
         </div>

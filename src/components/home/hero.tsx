@@ -1,8 +1,8 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { EstimatePreview } from "@/components/estimate-preview";
 import { ButtonLink } from "@/components/ui/button";
-import { Container } from "@/components/ui/layout";
+import { Container, Eyebrow } from "@/components/ui/layout";
 import { hero } from "@/content/home";
 import { primaryCta } from "@/content/navigation";
 
@@ -21,19 +21,10 @@ function renderTitle(title: string) {
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      {/* Trame « plan d'atelier » très discrète */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [mask-image:radial-gradient(70%_60%_at_85%_20%,black,transparent_75%)] bg-[size:48px_48px] opacity-60"
-      />
-      <Container className="grid items-center gap-14 pt-10 pb-section sm:pt-16 lg:grid-cols-[1.3fr_1fr] lg:gap-14 lg:pt-24">
+    <section aria-labelledby="hero-title" className="border-b border-line">
+      <Container className="grid items-center gap-14 pt-12 pb-section sm:pt-16 lg:grid-cols-[1.3fr_1fr] lg:gap-14 lg:pt-24">
         <div>
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink-muted shadow-xs">
-            <span aria-hidden="true" className="pulse-dot size-2 rounded-full bg-success" />
-            <span className="sm:hidden">{hero.availability.short}</span>
-            <span className="hidden sm:inline">{hero.availability.long}</span>
-          </p>
+          <Eyebrow>{hero.eyebrow}</Eyebrow>
 
           <h1 id="hero-title" className="mt-6 text-display text-ink">
             {renderTitle(hero.title)}
@@ -54,11 +45,11 @@ export function Hero() {
             </Link>
           </div>
 
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
-            {hero.reassurance.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <Check aria-hidden="true" className="size-4 text-success" />
-                {item}
+          <ul className="mt-10 grid grid-cols-3 border-t border-line pt-6 text-sm">
+            {hero.commitments.map((item, i) => (
+              <li key={item.label} className={i > 0 ? "border-l border-line pl-4 sm:pl-6" : "pr-4"}>
+                <span className="block font-display text-xl text-ink sm:text-2xl">{item.value}</span>
+                <span className="mt-1 block leading-snug text-ink-muted">{item.label}</span>
               </li>
             ))}
           </ul>

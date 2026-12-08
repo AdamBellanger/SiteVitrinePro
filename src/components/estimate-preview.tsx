@@ -16,10 +16,6 @@ const example = computeEstimate({
 export function EstimatePreview() {
   return (
     <figure className="relative mx-auto w-full max-w-md">
-      <div
-        aria-hidden="true"
-        className="absolute -inset-4 -z-10 rounded-xl bg-[radial-gradient(60%_60%_at_70%_30%,var(--primary-soft),transparent_70%)]"
-      />
       <div className="rounded-xl border border-line bg-surface p-5 shadow-lg sm:p-6">
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold text-ink">Votre estimation</p>
