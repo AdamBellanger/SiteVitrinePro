@@ -21,7 +21,7 @@ export function Logo({ inverse, className }: { inverse?: boolean; className?: st
       <span className="flex flex-col leading-none max-[359px]:sr-only">
         <span className="font-display text-[1.05rem] font-medium sm:text-[1.15rem] tracking-tight">{site.name}</span>
         <span className={cn("mt-1 hidden text-xs sm:block", inverse ? "text-ink-inverse-muted" : "text-ink-muted")}>
-          Développeur web · {site.location.city}
+          Développeur web freelance
         </span>
       </span>
     </Link>

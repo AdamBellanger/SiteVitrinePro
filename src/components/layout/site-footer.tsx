@@ -22,8 +22,8 @@ export function SiteFooter() {
         <div className="max-w-xs">
           <Logo inverse />
           <p className="mt-5 text-sm leading-relaxed text-ink-inverse-muted">
-            Développeur web et technicien réseau indépendant, basé à {site.location.city}. Je travaille
-            directement avec vous, du premier échange à la mise en ligne.
+            Développeur web et technicien réseau indépendant, basé à {site.location.city}. Je travaille avec
+            des clients partout en France, directement, du premier échange à la mise en ligne.
           </p>
         </div>
 
@@ -78,9 +78,9 @@ export function SiteFooter() {
             <li className="flex items-start gap-2.5 pt-2 text-ink-inverse-muted">
               <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0" />
               <span>
-                {site.location.city}, {site.location.region}
+                Partout en France, à distance
                 <br />
-                Interventions sur place ou à distance
+                Sur place à {site.location.city} et en {site.location.region}
               </span>
             </li>
           </ul>

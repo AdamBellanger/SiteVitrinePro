@@ -4,7 +4,7 @@
  *  Tout le site lit ce fichier : configurateur de devis, page Services,
  *  page Tarifs, PDF du devis. Modifiez les montants ici, rien d'autre.
  *
- *  ⚠️ Valeurs d'EXEMPLE réalistes (freelance junior, Normandie, 2026).
+ *  ⚠️ Valeurs d'EXEMPLE réalistes (freelance junior, France, 2026).
  *     {{À COMPLÉTER}} : Adam ajustera ces montants avec ses vrais tarifs.
  *
  *  Montants en euros, hors taxes = TTC (TVA non applicable, art. 293 B du CGI).

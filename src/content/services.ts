@@ -120,7 +120,7 @@ const content: ServiceContent[] = [
       "Cabinets et agences qui veulent travailler à distance en sécurité",
     ],
     youGet: [
-      "Un diagnostic sur place de votre installation actuelle",
+      "Un diagnostic de votre installation actuelle (sur place en Normandie, à distance ailleurs)",
       "Un standard téléphonique moderne (téléphonie IP)",
       "Un Wi-Fi qui couvre vos locaux, avec accès invités séparé",
       "Un plan de votre réseau et une fiche « que faire si ça ne marche plus »",

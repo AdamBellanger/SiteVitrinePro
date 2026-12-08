@@ -31,8 +31,8 @@ export const homeFaq: FaqItem[] = [
     answer: `Un acompte de ${deposit} % à la signature du devis, le solde à la mise en ligne. Pas de frais cachés : ce qui n'est pas dans le devis n'est pas facturé sans votre accord écrit.`,
   },
   {
-    question: "Vous ne travaillez qu'à Rouen ?",
+    question: "Vous travaillez avec des clients loin de Rouen ?",
     answer:
-      "Je suis basé à Rouen et je me déplace volontiers en Normandie pour un premier rendez-vous. Pour le reste de la France, tout se fait très bien en visio et par e-mail.",
+      "Oui, partout en France. Tout se fait très bien à distance : visio, e-mail et un lien pour suivre l'avancement de votre site. Si vous êtes en Normandie, je peux aussi passer vous voir.",
   },
 ];

@@ -6,7 +6,7 @@ export const site = {
   name: "Adam Bellanger",
   shortName: "Adam B.",
   role: "Développeur web & technicien réseau",
-  tagline: "Sites web et outils sur mesure pour les entreprises de Rouen et de Normandie",
+  tagline: "Sites web et outils sur mesure pour les entreprises de toute la France",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "fr_FR",
 
@@ -23,7 +23,7 @@ export const site = {
     postalCode: "76000",
     country: "FR",
     /** Zone d'intervention affichée */
-    area: ["Rouen et sa métropole", "Toute la Normandie", "Partout en France, à distance"],
+    area: ["Partout en France, à distance", "Sur place à Rouen et en Normandie"],
   },
 
   promises: {

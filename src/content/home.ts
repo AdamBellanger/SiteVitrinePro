@@ -5,12 +5,12 @@ const deposit = Math.round(pricingConfig.depositRate * 100);
 
 export const hero = {
   availability: {
-    short: `Disponible · ${site.location.city} & ${site.location.region}`,
-    long: `Disponible pour de nouveaux projets · ${site.location.city} & ${site.location.region}`,
+    short: "Disponible · Partout en France",
+    long: "Disponible pour de nouveaux projets · Partout en France",
   },
   /** La promesse, en une phrase. Les mots entre [crochets] sont soulignés. */
   title: "Un site professionnel qui donne envie de [vous appeler].",
-  lead: `Je suis Adam, développeur web à ${site.location.city}. Je crée des sites et des outils en ligne pour les artisans, commerçants, TPE et associations, avec un prix annoncé dès le départ et un seul interlocuteur du début à la fin.`,
+  lead: `Je suis Adam, développeur web basé à ${site.location.city}. Je crée des sites et des outils en ligne pour les artisans, commerçants, TPE et associations de toute la France, avec un prix annoncé dès le départ et un seul interlocuteur du début à la fin.`,
   reassurance: ["Estimation immédiate", `Devis ferme sous ${site.promises.responseTime}`, "Gratuit et sans engagement"],
 };
 
@@ -22,8 +22,8 @@ export const benefits = [
   },
   {
     icon: "handshake",
-    title: "Une vraie personne, près de chez vous",
-    text: `Vous échangez directement avec celui qui construit votre site. Pas de commercial, pas de sous-traitance. Rendez-vous possible à ${site.location.city}.`,
+    title: "Une vraie personne, où que vous soyez",
+    text: `Vous échangez directement avec celui qui construit votre site. Pas de commercial, pas de sous-traitance. En visio partout en France, ou autour d'un café si vous êtes près de ${site.location.city}.`,
   },
   {
     icon: "gauge",
@@ -40,7 +40,7 @@ export const processSteps = [
   },
   {
     title: "On en parle ensemble",
-    text: `Un appel ou un café à ${site.location.city} pour préciser vos besoins. Vous recevez un devis ferme et détaillé.`,
+    text: "Un appel ou une visio pour préciser vos besoins. Vous recevez un devis ferme et détaillé.",
     duration: `Sous ${site.promises.responseTime}`,
   },
   {

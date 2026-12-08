@@ -23,11 +23,11 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Création de site web à ${site.location.city} | ${site.name}, développeur freelance`,
+    default: `Création de site web sur mesure | ${site.name}, développeur freelance`,
     template: `%s | ${site.name}`,
   },
   description:
-    "Sites vitrines, boutiques en ligne et applications sur mesure pour les TPE, artisans et commerçants de Rouen et de Normandie. Estimation immédiate, devis gratuit sous 48 h.",
+    "Sites vitrines, boutiques en ligne et applications sur mesure pour les TPE, artisans, commerçants et associations, partout en France. Développeur basé à Rouen. Estimation immédiate, devis gratuit sous 48 h.",
   applicationName: site.name,
   authors: [{ name: site.name }],
   openGraph: {
