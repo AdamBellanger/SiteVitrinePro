@@ -3,23 +3,27 @@
  * Les passages {{À COMPLÉTER}} sont à préciser (voir TODO.md).
  */
 
-/** Déposez votre photo dans /public/adam.jpg (portrait, ~1200×1500) puis indiquez { src: "/adam.jpg", alt: "…" } */
-export const photo: { src: string; alt: string } | null = null;
+/** Photo : /public/images/adam.webp (fond transparent, reprise du portfolio). */
+export const photo: { src: string; alt: string } | null = {
+  src: "/images/adam.webp",
+  alt: "Portrait d'Adam Bellanger, souriant, en chemise bleu clair",
+};
 
 export const intro =
-  "Je m'appelle Adam, je suis développeur web et je vis à Rouen. Je crée des sites et des outils en ligne pour les petites entreprises, les indépendants et les associations, partout en France.";
+  "Je m'appelle Adam, je suis développeur web et je vis près de Rouen. Je crée des sites et des outils en ligne pour les petites entreprises, les indépendants et les associations, partout en France.";
 
 export const story = [
-  "Je suis actuellement apprenti en BTS SIO (Services informatiques aux organisations) {{À COMPLÉTER : option, école, entreprise d'accueil si vous souhaitez la citer}}. Concrètement, je travaille chaque semaine sur de vrais projets en entreprise, avec de vraies contraintes.",
-  "En parallèle du développement, j'ai une expérience de technicien en télécoms et infrastructure : serveurs, réseaux, mise en service. C'est ce qui me permet d'héberger vos sites moi-même, proprement et en sécurité, au lieu de tout sous-traiter.",
-  "J'ai créé ma micro-entreprise avec une idée simple : les petites structures méritent un site aussi soigné que les grandes, sans le jargon ni les devis opaques. Je ne vous promets pas quinze ans d'expérience. Je vous promets un travail sérieux, des prix annoncés à l'avance et quelqu'un qui répond quand vous écrivez.",
+  "J'ai commencé par le terrain. Pendant mon bac pro Systèmes numériques (obtenu en 2025 au lycée Campus La Châtaigneraie), j'ai fait sept stages en entreprise : téléphonie, réseaux, vidéosurveillance, dépannage informatique chez les clients.",
+  "Aujourd'hui, je prépare un BTS SIO (Services informatiques aux organisations) en alternance à l'IRIS de Rouen, chez Socacom, une entreprise de télécoms et réseaux. J'y travaille chaque semaine pour de vrais clients, avec de vraies contraintes, et j'y ai développé TéléDesk, un outil interne qui évite à l'équipe de recopier des fichiers à la main.",
+  "À côté, je conçois des sites et des applications web, et j'administre mon propre serveur. C'est ce double profil qui me permet de livrer un site complet : je le développe, je le mets en ligne et je l'héberge moi-même, proprement et en sécurité, sans tout sous-traiter.",
+  "Je lance mon activité de freelance avec une idée simple : les petites structures méritent un site aussi soigné que les grandes, sans jargon ni devis opaque. Je ne vous promets pas quinze ans d'expérience. Je vous promets un travail sérieux, des prix annoncés à l'avance et quelqu'un qui répond quand vous écrivez.",
 ];
 
-/** Compétences réelles — {{À COMPLÉTER}} vérifiez et ajustez la liste */
+/** Compétences réelles (reprises du portfolio) */
 export const skills = [
-  { group: "Sites & applications", items: ["HTML & CSS", "JavaScript & TypeScript", "React & Next.js", "Node.js"] },
-  { group: "Données", items: ["SQL", "Prisma", "Formulaires & e-mails automatiques"] },
-  { group: "Hébergement & sécurité", items: ["Linux", "Docker", "Serveurs & réseaux", "HTTPS & sauvegardes"] },
+  { group: "Sites & applications", items: ["HTML & CSS", "JavaScript & TypeScript", "React & Next.js", "Tailwind CSS", "Animations (Framer Motion, GSAP)"] },
+  { group: "Serveur & données", items: ["Node.js", "PHP", "Python", "MySQL", "PostgreSQL", "Paiement Stripe"] },
+  { group: "Hébergement & sécurité", items: ["Linux", "Docker", "HTTPS & reverse proxy", "Sauvegardes & surveillance", "Pare-feu & VPN"] },
 ];
 
 export const values = [

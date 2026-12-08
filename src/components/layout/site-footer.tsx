@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Container } from "@/components/ui/layout";
 import { legalNav, mainNav, primaryCta } from "@/content/navigation";
-import { site } from "@/content/site";
+import { site, socialLinks } from "@/content/site";
 import { Logo } from "./logo";
 
 async function CurrentYear() {
@@ -84,6 +84,18 @@ export function SiteFooter() {
               </span>
             </li>
           </ul>
+          {socialLinks.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-x-5 text-sm" aria-label="Ailleurs sur le web">
+              {socialLinks.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} underline-offset-4 hover:underline`}>
+                    {l.label}
+                    <span className="sr-only"> (nouvel onglet)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </Container>
 

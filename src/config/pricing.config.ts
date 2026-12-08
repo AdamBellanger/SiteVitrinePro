@@ -4,8 +4,9 @@
  *  Tout le site lit ce fichier : configurateur de devis, page Services,
  *  page Tarifs, PDF du devis. Modifiez les montants ici, rien d'autre.
  *
- *  ⚠️ Valeurs d'EXEMPLE réalistes (freelance junior, France, 2026).
- *     {{À COMPLÉTER}} : Adam ajustera ces montants avec ses vrais tarifs.
+ *  Positionnement : freelance junior, nettement sous le marché (recherche de décembre 2026 :
+ *  site vitrine en freelance 800–3 000 €, médiane France ~1 200 € ; TJM junior en région
+ *  270–360 €/jour ; maintenance PME 40–120 €/mois). Ajustez librement.
  *
  *  Montants en euros, hors taxes = TTC (TVA non applicable, art. 293 B du CGI).
  * ─────────────────────────────────────────────────────────────
@@ -82,7 +83,7 @@ export const pricingConfig: PricingConfig = {
   /** Acompte demandé à la signature */
   depositRate: 0.3,
   /** Tarif horaire des travaux hors devis (retouches supplémentaires, évolutions) — {{À COMPLÉTER}} */
-  hourlyRate: 45,
+  hourlyRate: 30,
   /** Séries de retouches incluses à chaque étape (maquette, version finale) */
   includedRevisions: 2,
   /** Correction gratuite des anomalies après la mise en ligne, en jours — {{À COMPLÉTER}} à confirmer */
@@ -90,14 +91,14 @@ export const pricingConfig: PricingConfig = {
   /** Validité du devis PDF */
   quoteValidityDays: 30,
   /** Fourchette affichée autour du total calculé (jamais un prix « faussement précis ») */
-  range: { low: 0.9, high: 1.2, roundTo: 50 },
+  range: { low: 0.9, high: 1.15, roundTo: 50 },
 
   projectTypes: [
     {
       id: "vitrine",
       label: "Site vitrine",
       description: "Présenter votre activité et être trouvé sur Google.",
-      base: 890,
+      base: 490,
       billing: "one-off",
       leadTime: "2 à 3 semaines",
     },
@@ -105,7 +106,7 @@ export const pricingConfig: PricingConfig = {
       id: "application",
       label: "Application web sur mesure",
       description: "Un outil en ligne pour gérer votre activité : réservations, suivi, espace client…",
-      base: 3500,
+      base: 1490,
       billing: "one-off",
       leadTime: "6 à 10 semaines",
     },
@@ -113,7 +114,7 @@ export const pricingConfig: PricingConfig = {
       id: "ecommerce",
       label: "Boutique en ligne",
       description: "Vendre vos produits sur internet, paiement sécurisé inclus.",
-      base: 2400,
+      base: 1190,
       billing: "one-off",
       leadTime: "4 à 6 semaines",
     },
@@ -121,7 +122,7 @@ export const pricingConfig: PricingConfig = {
       id: "refonte",
       label: "Refonte de site",
       description: "Moderniser un site existant devenu lent, daté ou difficile à modifier.",
-      base: 1200,
+      base: 590,
       billing: "one-off",
       leadTime: "3 à 4 semaines",
     },
@@ -129,7 +130,7 @@ export const pricingConfig: PricingConfig = {
       id: "maintenance",
       label: "Maintenance & hébergement",
       description: "Je m'occupe de tout : hébergement, mises à jour, sauvegardes, petites modifications.",
-      base: 39,
+      base: 25,
       billing: "monthly",
       leadTime: "Mise en place sous 1 semaine",
     },
@@ -141,14 +142,14 @@ export const pricingConfig: PricingConfig = {
       id: "extra-pages",
       label: "Jusqu'à 10 pages",
       help: "La formule de base comprend 5 pages (accueil, services, à propos, contact…). Cochez si vous en voulez davantage.",
-      price: 400,
+      price: 200,
       appliesTo: ["vitrine", "refonte"],
     },
     {
       id: "cms",
       label: "Modifier vos textes vous-même",
       help: "Un espace simple, sans code, pour changer vos textes, photos ou horaires quand vous le souhaitez.",
-      price: 400,
+      price: 200,
       appliesTo: ["vitrine", "refonte"],
       includedIn: ["ecommerce", "application"],
     },
@@ -156,42 +157,42 @@ export const pricingConfig: PricingConfig = {
       id: "booking",
       label: "Prise de rendez-vous en ligne",
       help: "Vos clients réservent un créneau directement sur le site, vous recevez une notification.",
-      price: 450,
+      price: 250,
       appliesTo: ["vitrine", "refonte", "application"],
     },
     {
       id: "blog",
       label: "Actualités / blog",
       help: "Publier des articles ou des nouvelles. Excellent pour être mieux trouvé sur Google.",
-      price: 350,
+      price: 150,
       appliesTo: ["vitrine", "refonte", "ecommerce"],
     },
     {
       id: "multilingual",
       label: "Site en 2 langues",
       help: "Une version anglaise (ou autre langue) de votre site, avec un sélecteur de langue.",
-      price: 550,
+      price: 300,
       appliesTo: ["vitrine", "refonte", "ecommerce", "application"],
     },
     {
       id: "local-seo",
       label: "Visibilité locale renforcée",
       help: "Fiche Google Business optimisée et pages dédiées à vos villes d'intervention pour apparaître dans les recherches locales.",
-      price: 300,
+      price: 150,
       appliesTo: ["vitrine", "refonte", "ecommerce"],
     },
     {
       id: "newsletter",
       label: "Inscription à une newsletter",
       help: "Un formulaire pour récolter les e-mails de vos clients et leur envoyer vos nouveautés.",
-      price: 250,
+      price: 100,
       appliesTo: ["vitrine", "refonte", "ecommerce"],
     },
     {
       id: "payments",
       label: "Paiement en ligne",
       help: "Encaisser des acomptes ou des commandes par carte bancaire, de façon sécurisée.",
-      price: 600,
+      price: 300,
       appliesTo: ["vitrine", "refonte", "application"],
       includedIn: ["ecommerce"],
     },
@@ -199,28 +200,28 @@ export const pricingConfig: PricingConfig = {
       id: "large-catalog",
       label: "Plus de 50 produits",
       help: "La formule de base comprend la mise en place de 50 produits maximum. Au-delà, j'importe votre catalogue pour vous.",
-      price: 600,
+      price: 250,
       appliesTo: ["ecommerce"],
     },
     {
       id: "accounts",
       label: "Espace client avec connexion",
       help: "Vos clients créent un compte pour retrouver leurs commandes, documents ou rendez-vous.",
-      price: 900,
+      price: 450,
       appliesTo: ["ecommerce", "application"],
     },
     {
       id: "dashboard",
       label: "Tableau de bord de gestion",
       help: "Un écran pour suivre vos chiffres, vos demandes et gérer vos données au même endroit.",
-      price: 1200,
+      price: 600,
       appliesTo: ["application"],
     },
     {
       id: "integrations",
       label: "Connexion à vos outils",
       help: "Relier le site à votre agenda, logiciel de facturation, CRM ou tableur pour éviter la double saisie.",
-      price: 700,
+      price: 350,
       appliesTo: ["application", "ecommerce", "vitrine", "refonte"],
     },
     // — Maintenance (mensuel) —
@@ -228,21 +229,21 @@ export const pricingConfig: PricingConfig = {
       id: "priority-support",
       label: "Assistance prioritaire",
       help: "Réponse sous 4 h ouvrées au lieu de 48 h, pour les sites dont dépend votre chiffre d'affaires.",
-      price: 30,
+      price: 15,
       appliesTo: ["maintenance"],
     },
     {
       id: "monthly-edits",
       label: "1 h de modifications par mois",
       help: "Changer un texte, ajouter une photo, une page promo… je m'en occupe chaque mois.",
-      price: 45,
+      price: 30,
       appliesTo: ["maintenance"],
     },
     {
       id: "stats-report",
       label: "Rapport de visites mensuel",
       help: "Un résumé clair chaque mois : combien de visiteurs, d'où ils viennent, ce qui marche.",
-      price: 15,
+      price: 10,
       appliesTo: ["maintenance"],
     },
 
@@ -254,34 +255,34 @@ export const pricingConfig: PricingConfig = {
   content: {
     logo: [
       { id: "have", label: "J'ai déjà un logo", price: 0 },
-      { id: "refresh", label: "J'en ai un, mais il mérite un coup de neuf", price: 200 },
-      { id: "need", label: "Je n'ai pas de logo", help: "Création d'un logo simple et de vos couleurs.", price: 350 },
+      { id: "refresh", label: "J'en ai un, mais il mérite un coup de neuf", price: 100 },
+      { id: "need", label: "Je n'ai pas de logo", help: "Création d'un logo simple et de vos couleurs.", price: 150 },
     ],
     texts: [
       { id: "have", label: "J'ai mes textes", price: 0 },
-      { id: "partial", label: "J'ai des idées, il faut les mettre en forme", price: 250 },
-      { id: "need", label: "J'ai besoin qu'on les écrive pour moi", help: "Rédaction après un entretien de 45 min avec vous.", price: 450 },
+      { id: "partial", label: "J'ai des idées, il faut les mettre en forme", price: 100 },
+      { id: "need", label: "J'ai besoin qu'on les écrive pour moi", help: "Rédaction après un entretien de 45 min avec vous.", price: 200 },
     ],
     photos: [
       { id: "have", label: "J'ai mes photos", price: 0 },
-      { id: "stock", label: "Utiliser des photos libres de droits", price: 100 },
-      { id: "need", label: "J'aimerais un shooting photo", help: "Réalisé par un photographe professionnel local, que j'organise pour vous (budget indicatif).", price: 450 },
+      { id: "stock", label: "Utiliser des photos libres de droits", price: 50 },
+      { id: "need", label: "J'aimerais un shooting photo", help: "Réalisé par un photographe professionnel local, que j'organise pour vous (budget indicatif).", price: 350 },
     ],
   },
 
   deadlines: [
     { id: "flexible", label: "Pas pressé", help: "On cale le planning ensemble.", multiplier: 1 },
     { id: "standard", label: "Dans 1 à 2 mois", help: "Le délai le plus courant.", multiplier: 1 },
-    { id: "soon", label: "Dans le mois", help: "Planning resserré : +15 %.", multiplier: 1.15 },
-    { id: "urgent", label: "Moins de 2 semaines", help: "Je réorganise mon planning pour vous : +35 %.", multiplier: 1.35 },
+    { id: "soon", label: "Dans le mois", help: "Planning resserré : +10 %.", multiplier: 1.1 },
+    { id: "urgent", label: "Moins de 2 semaines", help: "Je réorganise mon planning pour vous : +25 %.", multiplier: 1.25 },
   ],
 
   /** Budget indicatif : sert uniquement à mieux vous conseiller, n'influe pas sur le prix */
   budgets: [
-    { id: "lt1k", label: "Moins de 1 000 €" },
-    { id: "1k-3k", label: "1 000 – 3 000 €" },
-    { id: "3k-6k", label: "3 000 – 6 000 €" },
-    { id: "gt6k", label: "Plus de 6 000 €" },
+    { id: "lt500", label: "Moins de 500 €" },
+    { id: "500-1k", label: "500 – 1 000 €" },
+    { id: "1k-2.5k", label: "1 000 – 2 500 €" },
+    { id: "gt2.5k", label: "Plus de 2 500 €" },
     { id: "unknown", label: "Je ne sais pas encore" },
   ],
 };

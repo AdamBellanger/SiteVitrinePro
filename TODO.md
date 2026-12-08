@@ -8,11 +8,14 @@ Sur le site, les mentions légales manquantes apparaissent **surlignées en jaun
 
 ## 1. Obligatoire avant la mise en ligne
 
+- [ ] **Déclarer la micro-entreprise** sur formalites.entreprise.gouv.fr (gratuit). En décembre 2026, aucune entreprise n'apparaît encore à votre nom dans l'annuaire officiel : sans SIRET, impossible de facturer.
+- [ ] **Vérifier votre contrat d'apprentissage** : pas de clause d'exclusivité ni de non-concurrence. Prévenez Socacom par politesse, d'autant que vous citez l'entreprise sur la page À propos et dans la réalisation TéléDesk (retirez ces mentions si elle préfère).
+
 Fichier : `src/content/site.ts`
 
-- [ ] **SIRET** (`legal.siret`)
+- [ ] **SIRET** (`legal.siret`), une fois la micro-entreprise déclarée
 - [ ] **Adresse professionnelle ou de domiciliation** (`legal.address`), affichée dans les mentions légales et les CGV
-- [ ] **E-mail professionnel public**, via la variable d'environnement `NEXT_PUBLIC_CONTACT_EMAIL` (ou directement dans `contact.email`)
+- [x] **E-mail public** : `compteproadam.bellanger@gmail.com` (celui de votre portfolio). Idéalement, passez plus tard à une adresse sur votre domaine (`contact@…`) via `NEXT_PUBLIC_CONTACT_EMAIL`
 - [ ] **Nom de domaine**, via `NEXT_PUBLIC_SITE_URL` (ex. `https://www.mon-domaine.fr`)
 - [ ] **Médiateur de la consommation** (`legal.mediator` : nom, adresse, site). Obligatoire dès qu'un particulier peut être client. Il faut adhérer à un médiateur agréé (liste officielle sur economie.gouv.fr, rubrique « médiation de la consommation »).
 - [ ] **Assurance RC Pro** (`legal.insurance` : assureur + n° de contrat). Si vous n'en avez pas, mettez `null` : la rubrique disparaît.
@@ -24,25 +27,26 @@ Fichier : `src/content/site.ts`
 
 Fichier unique : `src/config/pricing.config.ts`. Tout le site suit : services, tarifs, configurateur, devis PDF.
 
-- [ ] **Prix de départ** de chaque formule (`projectTypes[].base`). Valeurs actuelles d'exemple : vitrine 890 €, application 3 500 €, boutique 2 400 €, refonte 1 200 €, maintenance 39 €/mois
+Les prix ont été baissés en décembre 2026, d'après le marché : site vitrine en freelance 800 à 3 000 € (médiane France autour de 1 200 €), TJM d'un junior en région 270 à 360 € par jour, maintenance de PME 40 à 120 € par mois. Vous êtes volontairement en dessous, ce qui est cohérent pour démarrer. Remontez-les dès que vous aurez vos premiers avis clients.
+
+- [ ] **Prix de départ** (`projectTypes[].base`) : vitrine 490 €, refonte 590 €, boutique 1 190 €, application 1 490 €, maintenance 25 €/mois
 - [ ] **Délais indicatifs** (`projectTypes[].leadTime`)
 - [ ] **Prix des options** (`features[].price`)
 - [ ] **Contenu & design** : logo, rédaction, photos (`content`)
-- [ ] **Majorations pour délai court** (`deadlines[].multiplier`, ex. 1.15 = +15 %)
-- [ ] **Taux horaire** hors devis (`hourlyRate`, actuellement 45 €)
+- [ ] **Majorations pour délai court** (`deadlines[].multiplier` : +10 % dans le mois, +25 % sous 2 semaines)
+- [ ] **Taux horaire** hors devis (`hourlyRate`, actuellement 30 €)
 - [ ] **Durée de garantie** après mise en ligne (`warrantyDays`, actuellement 30 jours)
 - [ ] **Acompte** (`depositRate`, actuellement 30 %) et validité du devis (`quoteValidityDays`, 30 jours)
 
 ## 3. Votre contenu
 
-- [ ] **Photo portrait** : déposez `public/adam.jpg` (format portrait, ~1200×1500), puis renseignez `photo` dans `src/content/about.ts`
-- [ ] **Parcours** (`src/content/about.ts`, `story`) : option du BTS SIO, école, entreprise d'accueil (si vous voulez la citer)
-- [ ] **Compétences** (`src/content/about.ts`, `skills`) : vérifiez que la liste correspond à ce que vous maîtrisez vraiment
-- [ ] **Réalisations** (`src/content/projects.ts`) : remplacez les 2 projets d'exemple (`draft: true`) par de vrais projets (projets BTS, clients, projets perso). Captures dans `public/projects/`
+- [x] **Photo portrait** : celle du portfolio (`public/images/adam.webp`)
+- [x] **Parcours** et **compétences** (`src/content/about.ts`) : repris de votre portfolio (bac pro SN 2025, BTS SIO SISR à l'IRIS en alternance chez Socacom, homelab). Relisez pour valider le ton
+- [x] **Réalisations** (`src/content/projects.ts`) : TéléDesk, QR Drop, portfolio, ce site, serveur. Ajoutez vos premiers clients dès que possible : c'est ce qui rassure le plus
 - [ ] **Avis clients** (`src/content/testimonials.ts`) : uniquement de vrais avis, avec l'accord écrit du client. La section reste cachée tant que la liste est vide.
 - [ ] **Téléphone** (`contact.phone`) : facultatif, laissez `null` pour ne pas l'afficher
 - [ ] **Horaires** (`contact.hours`)
-- [ ] **LinkedIn / GitHub** (`social`) : facultatif
+- [x] **LinkedIn / GitHub / portfolio** (`social`)
 
 ## 4. Plus tard (non bloquant)
 

@@ -17,7 +17,7 @@ export const site = {
 
   contact: {
     /** Adresse e-mail professionnelle affichée publiquement */
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@votre-domaine.fr",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "compteproadam.bellanger@gmail.com",
     /** Laisser null pour ne pas afficher de téléphone */
     phone: null as string | null,
     /** Horaires affichés sur la page Contact */
@@ -64,7 +64,17 @@ export const site = {
 
   social: {
     /** URL complètes, ou null pour masquer */
-    linkedin: null as string | null,
-    github: null as string | null,
+    linkedin: "https://www.linkedin.com/in/adam-bellanger-652919386/" as string | null,
+    github: "https://github.com/AdamBellanger" as string | null,
+    portfolio: "https://adambellanger.pro" as string | null,
   },
 } as const;
+
+/** Liens publics affichés dans le pied de page et sur la page Contact (null = masqué). */
+export const socialLinks = (
+  [
+    { label: "LinkedIn", href: site.social.linkedin },
+    { label: "GitHub", href: site.social.github },
+    { label: "Portfolio", href: site.social.portfolio },
+  ] as const
+).filter((l): l is { label: (typeof l)["label"]; href: string } => Boolean(l.href));

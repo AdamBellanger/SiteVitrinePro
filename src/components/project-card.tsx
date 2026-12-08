@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Badge } from "@/components/ui/card";
 import type { Project } from "@/content/projects";
@@ -27,9 +28,11 @@ type ProjectCardProps = {
   headingLevel?: "h2" | "h3";
   /** « wide » : visuel à gauche, texte à droite à partir de md (utile quand le projet est seul) */
   layout?: "stacked" | "wide";
+  /** Image visible dès l'arrivée sur la page : chargée tout de suite plutôt qu'au défilement */
+  eager?: boolean;
 };
 
-export function ProjectCard({ project, headingLevel = "h3", layout = "stacked" }: ProjectCardProps) {
+export function ProjectCard({ project, headingLevel = "h3", layout = "stacked", eager = false }: ProjectCardProps) {
   const Heading = headingLevel;
   const wide = layout === "wide";
   return (
@@ -51,8 +54,9 @@ export function ProjectCard({ project, headingLevel = "h3", layout = "stacked" }
             src={project.image.src}
             alt={project.image.alt}
             fill
+            loading={eager ? "eager" : "lazy"}
             sizes={wide ? "(min-width: 768px) 600px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
-            className="object-cover"
+            className="object-cover object-top"
           />
         ) : (
           <PlaceholderVisual title={project.title} />
@@ -84,6 +88,19 @@ export function ProjectCard({ project, headingLevel = "h3", layout = "stacked" }
             </div>
           ))}
         </dl>
+
+        {project.url && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex min-h-tap items-center gap-1.5 self-start font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Voir en ligne : {project.url.replace(/^https?:\/\//, "")}
+            <ArrowUpRight aria-hidden="true" className="size-4" />
+            <span className="sr-only">(nouvel onglet)</span>
+          </a>
+        )}
 
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-6" aria-label="Technologies utilisées">
           {project.stack.map((tech) => (

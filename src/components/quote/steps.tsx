@@ -152,7 +152,7 @@ export function StepContent({ draft, update, errors }: StepProps) {
 }
 
 /* ── Étape 4 : délai & budget ── */
-const budgetCeiling: Record<string, number> = { lt1k: 1000, "1k-3k": 3000, "3k-6k": 6000 };
+const budgetCeiling: Record<string, number> = { lt500: 500, "500-1k": 1000, "1k-2.5k": 2500 };
 
 export function StepPlanning({ draft, update, errors, estimate }: StepProps & { estimate: Estimate | null }) {
   const monthly = estimate?.billing === "monthly";

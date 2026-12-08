@@ -1,11 +1,11 @@
-import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { PageHeader } from "@/components/page-header";
 import { Container } from "@/components/ui/layout";
 import { primaryCta } from "@/content/navigation";
-import { site } from "@/content/site";
+import { site, socialLinks } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -68,6 +68,29 @@ export default function ContactPage() {
                 </ul>
               </div>
             </li>
+            {socialLinks.length > 0 && (
+              <li className="flex gap-4">
+                <Globe aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
+                <div>
+                  <p className="text-sm text-ink-muted">Ailleurs sur le web</p>
+                  <ul className="flex flex-wrap gap-x-5">
+                    {socialLinks.map((l) => (
+                      <li key={l.label}>
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-tap items-center font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+                        >
+                          {l.label}
+                          <span className="sr-only"> (nouvel onglet)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            )}
           </ul>
 
           <div className="rounded-lg border border-line bg-surface-2 p-6">

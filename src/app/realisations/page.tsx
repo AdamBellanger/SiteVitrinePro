@@ -25,9 +25,9 @@ export default function RealisationsPage() {
 
       <Container className="py-section">
         <ul className={cn("grid gap-6", projects.length >= 2 && "md:grid-cols-2", projects.length >= 3 && "lg:grid-cols-3")}>
-          {projects.map((project) => (
+          {projects.map((project, i) => (
             <li key={project.slug}>
-              <ProjectCard project={project} headingLevel="h2" layout={projects.length === 1 ? "wide" : "stacked"} />
+              <ProjectCard project={project} headingLevel="h2" layout={projects.length === 1 ? "wide" : "stacked"} eager={i < 3} />
             </li>
           ))}
         </ul>

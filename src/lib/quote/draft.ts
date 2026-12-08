@@ -1,4 +1,4 @@
-import type { ProjectTypeId } from "@/config/pricing.config";
+import { pricingConfig, type ProjectTypeId } from "@/config/pricing.config";
 import type { Estimate } from "@/lib/pricing/engine";
 
 /**
@@ -42,7 +42,9 @@ export function loadDraft(): QuoteDraft | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as QuoteDraft;
     if (parsed?.version !== 1) return null;
-    return { ...emptyDraft, ...parsed, contact: { ...emptyDraft.contact, ...parsed.contact } };
+    // Si les tranches de budget ont changé depuis l'enregistrement, on oublie l'ancienne réponse.
+    const budget = pricingConfig.budgets.some((b) => b.id === parsed.budget) ? parsed.budget : undefined;
+    return { ...emptyDraft, ...parsed, budget, contact: { ...emptyDraft.contact, ...parsed.contact } };
   }, null);
 }
 
