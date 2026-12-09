@@ -69,3 +69,49 @@ model ContactMessage {
 
   @@index([createdAt])
 }
+
+// ── Sécurité de l'espace admin ──────────────────────────────
+
+/// Compte administrateur unique. Créé à la première connexion à partir d'ADMIN_PASSWORD,
+/// ensuite le mot de passe se change depuis /admin/securite.
+model AdminAccount {
+  id                Int       @id @default(1)
+  /// scrypt (sel aléatoire), jamais le mot de passe en clair
+  passwordHash      String
+  passwordChangedAt DateTime  @default(now())
+  /// Secret TOTP chiffré (AES-256-GCM), double authentification active si totpEnabledAt est renseigné
+  totpSecret        String?
+  totpEnabledAt     DateTime?
+  /// Secret en cours de configuration (pas encore confirmé par un code)
+  totpPendingSecret String?
+  /// Dernier pas de temps TOTP accepté : un code ne sert qu'une fois
+  totpLastCounter   Int?
+  /// Empreintes SHA-256 des codes de secours restants (usage unique)
+  recoveryCodes     Json?
+  updatedAt         DateTime  @updatedAt
+}
+
+/// Sessions ouvertes. Seule l'empreinte du jeton est stockée : une copie de la base ne permet pas de se connecter.
+model AdminSession {
+  id         String   @id
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
+  lastSeenAt DateTime @default(now())
+  ip         String
+  userAgent  String
+
+  @@index([expiresAt])
+}
+
+/// Journal de sécurité (connexions, échecs, changements de mot de passe ou de 2FA). Conservé 1 an.
+model SecurityEvent {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  type      String
+  ip        String
+  userAgent String?
+  detail    String?
+
+  @@index([createdAt])
+  @@index([ip, createdAt])
+}

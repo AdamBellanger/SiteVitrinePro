@@ -56,7 +56,8 @@ const sections: LegalSection[] = [
         <p>
           Votre adresse IP est utilisée de façon temporaire, en mémoire, pour protéger les formulaires contre les envois
           abusifs. Le serveur conserve par ailleurs des journaux techniques (date, page demandée, adresse IP) pour une
-          durée limitée, à des fins de sécurité.
+          durée limitée, à des fins de sécurité. Les tentatives de connexion à l&apos;espace d&apos;administration (date,
+          adresse IP, navigateur) sont journalisées pour détecter les intrusions.
         </p>
       </>
     ),
@@ -134,6 +135,10 @@ const sections: LegalSection[] = [
         </li>
         <li>
           <strong>Journaux techniques</strong> : 30 jours au plus.
+        </li>
+        <li>
+          <strong>Journal des connexions à l&apos;administration</strong> : 1 an (durée recommandée par la CNIL pour les
+          journaux de sécurité).
         </li>
       </ul>
     ),

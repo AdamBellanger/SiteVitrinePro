@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "/admin", label: "Devis", match: (p: string) => p === "/admin" || p.startsWith("/admin/devis") },
   { href: "/admin/messages", label: "Messages", match: (p: string) => p.startsWith("/admin/messages") },
+  { href: "/admin/securite", label: "Sécurité", match: (p: string) => p.startsWith("/admin/securite") },
 ];
 
 /** Le chemin n'est connu qu'à la requête : liens neutres en attendant (pré-rendu). */

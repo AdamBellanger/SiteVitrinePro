@@ -41,18 +41,40 @@ supprimer `prisma/migrations` puis `npm run db:migrate`.
 
 ## Espace admin (`/admin`)
 
-Accessible avec le mot de passe `ADMIN_PASSWORD` (+ `ADMIN_SESSION_SECRET` pour signer les sessions, voir
-`.env.example`). Sans ces deux variables, l'espace est désactivé.
-
-- **Devis** : compteurs (à traiter, envoyés, signés), filtre par statut, fiche détaillée avec le chiffrage,
-  les coordonnées, le statut (nouveau → envoyé → accepté / refusé), des notes privées, le PDF à télécharger,
-  un bouton « Répondre » (e-mail pré-rempli) et la suppression (droit à l'effacement RGPD).
+- **Devis** : compteurs, filtre par statut, fiche détaillée (chiffrage, coordonnées, statut, notes privées, PDF,
+  « Répondre » par e-mail, suppression pour l'effacement RGPD).
 - **Messages** : messages du formulaire de contact, à marquer comme traités ou à supprimer.
+- **Sécurité** : double authentification, changement de mot de passe, sessions ouvertes, journal de sécurité.
 
-Sécurité : session de 8 h dans un cookie `httpOnly` signé (HMAC-SHA256, `SameSite=Strict`, limité à `/admin`),
-5 essais de mot de passe par quart d'heure et par IP, pages non indexées et jamais mises en cache. Le filtre
-`src/proxy.ts` redirige les visiteurs non connectés, et chaque page, action et route revérifie la session
-(`src/lib/admin/auth.ts`).
+### Première connexion
+
+1. Renseignez `ADMIN_PASSWORD` (mot de passe initial) et `ADMIN_SESSION_SECRET` dans `.env` (voir `.env.example`).
+2. Connectez-vous sur `/admin` : le mot de passe est enregistré haché en base, `ADMIN_PASSWORD` n'est plus lu ensuite.
+3. Configurez la **double authentification** (obligatoire) : scannez le QR code avec Google Authenticator,
+   Microsoft Authenticator, Aegis, 2FAS ou votre gestionnaire de mots de passe, puis **rangez les 10 codes de secours**.
+4. Changez le mot de passe depuis la page Sécurité si besoin.
+
+Mot de passe ou téléphone perdus (sans code de secours) : `npm run admin:reset` sur le serveur, puis reconnexion avec
+`ADMIN_PASSWORD`.
+
+### Mesures de sécurité
+
+| Menace                              | Protection                                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Vol ou fuite du mot de passe        | 2FA TOTP obligatoire (RFC 6238), codes à usage unique (anti-rejeu), 10 codes de secours        |
+| Force brute                         | 5 échecs / 15 min / IP, plafond global 100 échecs / h, délai sur chaque échec, compteurs en base |
+| Fuite de la base                    | Mot de passe en scrypt, secret 2FA chiffré AES-256-GCM, sessions stockées en empreinte SHA-256  |
+| Vol de session                      | Cookie `__Host-`, `httpOnly`, `Secure`, `SameSite=Strict` ; 1 h d'inactivité / 8 h max ; révocable |
+| CSRF                                | `SameSite=Strict` + vérification d'origine des Server Actions par Next.js                      |
+| Injection SQL                       | Requêtes paramétrées Prisma uniquement (aucune requête SQL brute), identifiants validés (Zod)  |
+| XSS                                 | Échappement React systématique, aucun HTML brut, CSP, `X-Content-Type-Options`                 |
+| Clickjacking                        | `frame-ancestors 'none'` + `X-Frame-Options: DENY`                                             |
+| Redirection ouverte                 | Paramètre `?suite=` limité aux chemins `/admin/…`                                              |
+| Indexation / cache                  | `noindex`, `Cache-Control: no-store` sur tout `/admin`                                         |
+| Surveillance                        | Journal de sécurité (1 an) + e-mail à chaque connexion, blocage, changement de mot de passe/2FA |
+
+Le blocage par IP repose sur l'en-tête `X-Forwarded-For` posé par le reverse proxy (Caddy / Traefik) : le conteneur
+Next.js ne doit jamais être exposé directement sur Internet (port 3000 fermé, accès uniquement via le proxy).
 
 ## Où modifier quoi
 

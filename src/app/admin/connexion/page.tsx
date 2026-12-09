@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LoginForm } from "@/components/admin/login-form";
-import { adminConfigured } from "@/lib/admin/session";
+import { adminAvailable } from "@/lib/admin/account";
+import { getAdminSession } from "@/lib/admin/auth";
 
 export const metadata: Metadata = { title: "Connexion" };
 
@@ -22,10 +24,11 @@ export default function LoginPage({ searchParams }: PageProps<"/admin/connexion"
   );
 }
 
-/** Lu à la requête (paramètre ?suite= et configuration du serveur) */
+/** Lu à la requête : déjà connecté ? paramètre ?suite= ? serveur configuré ? */
 async function LoginContent({ searchParams }: Pick<PageProps<"/admin/connexion">, "searchParams">) {
+  if (await getAdminSession()) redirect("/admin");
   const { suite } = await searchParams;
-  if (!adminConfigured()) {
+  if (!(await adminAvailable())) {
     return (
       <p role="status" className="mt-8 rounded-lg bg-warning-soft p-4 text-sm text-warning">
         L&apos;espace admin est désactivé : renseignez <code>ADMIN_PASSWORD</code> et <code>ADMIN_SESSION_SECRET</code> (32

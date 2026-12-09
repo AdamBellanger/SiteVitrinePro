@@ -29,8 +29,13 @@ export function resetRateLimit(key: string) {
   buckets.delete(key);
 }
 
-/** IP du client, transmise par le reverse proxy (Caddy / Traefik) */
+/**
+ * IP du client. Derrière Caddy / Traefik, c'est la DERNIÈRE adresse de X-Forwarded-For qui est
+ * fiable (ajoutée par le reverse proxy) : les précédentes peuvent être inventées par le visiteur
+ * pour contourner les limites.
+ */
 export async function getClientIp() {
   const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  const chain = h.get("x-forwarded-for")?.split(",").map((s) => s.trim()).filter(Boolean);
+  return (chain?.at(-1) || h.get("x-real-ip") || "inconnue").slice(0, 64);
 }

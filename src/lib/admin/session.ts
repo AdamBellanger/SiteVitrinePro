@@ -1,64 +1,73 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import "server-only";
+import { db } from "@/lib/db";
+import { PENDING_DURATION_S, SESSION_DURATION_S, SESSION_IDLE_S, TOKEN_PATTERN } from "./cookies";
+import { randomToken, safeEqual, sha256, sign } from "./crypto";
+import type { RequestInfo } from "./security-log";
 
 /**
- * Session de l'espace admin : un cookie signé (HMAC-SHA256) contenant sa date d'expiration.
- * Pas de base de données nécessaire. La clé de signature dérive à la fois d'ADMIN_SESSION_SECRET
- * et du mot de passe : changer l'un ou l'autre déconnecte toutes les sessions ouvertes.
- *
- * Ce module n'utilise que node:crypto, il peut être importé par le proxy comme par le serveur.
+ * Sessions stockées en base : le cookie contient un jeton aléatoire de 256 bits, la base
+ * n'en garde que l'empreinte SHA-256. Une session peut donc être fermée à distance
+ * (déconnexion, changement de mot de passe, « fermer les autres sessions »).
  */
 
-export const SESSION_COOKIE = "admin_session";
-export const SESSION_DURATION_S = 8 * 60 * 60; // 8 h
+const TOUCH_EVERY_MS = 5 * 60_000;
 
-const MIN_SECRET_LENGTH = 32;
-
-export function adminConfigured() {
-  return Boolean(process.env.ADMIN_PASSWORD && (process.env.ADMIN_SESSION_SECRET?.length ?? 0) >= MIN_SECRET_LENGTH);
+export async function createSession(req: RequestInfo) {
+  const token = randomToken();
+  const now = Date.now();
+  await db.adminSession.create({
+    data: {
+      id: sha256(token),
+      expiresAt: new Date(now + SESSION_DURATION_S * 1000),
+      ip: req.ip,
+      userAgent: req.userAgent.slice(0, 300),
+    },
+  });
+  return token;
 }
 
-function signingKey() {
-  return createHash("sha256")
-    .update(`${process.env.ADMIN_SESSION_SECRET}\u0000${process.env.ADMIN_PASSWORD}`)
-    .digest();
+/** Renvoie l'identifiant de session si le jeton est valide, sinon null (et nettoie la session expirée). */
+export async function validateSession(token: string | undefined, now = Date.now()) {
+  if (!token || !TOKEN_PATTERN.test(token)) return null;
+  const id = sha256(token);
+  const session = await db.adminSession.findUnique({ where: { id } });
+  if (!session) return null;
+  const idle = now - session.lastSeenAt.getTime() > SESSION_IDLE_S * 1000;
+  if (session.expiresAt.getTime() <= now || idle) {
+    await db.adminSession.deleteMany({ where: { id } });
+    return null;
+  }
+  if (now - session.lastSeenAt.getTime() > TOUCH_EVERY_MS) {
+    await db.adminSession.update({ where: { id }, data: { lastSeenAt: new Date(now) } });
+  }
+  return id;
 }
 
-function sign(payload: string) {
-  return createHmac("sha256", signingKey()).update(payload).digest("base64url");
+export async function deleteSessionByToken(token: string | undefined) {
+  if (token && TOKEN_PATTERN.test(token)) await db.adminSession.deleteMany({ where: { id: sha256(token) } });
 }
 
-function safeEqual(a: string, b: string) {
-  // Comparaison à durée constante, sur des empreintes de même longueur
-  const ha = createHash("sha256").update(a).digest();
-  const hb = createHash("sha256").update(b).digest();
-  return timingSafeEqual(ha, hb);
+export async function deleteOtherSessions(currentId: string) {
+  const { count } = await db.adminSession.deleteMany({ where: { id: { not: currentId } } });
+  return count;
 }
 
-export function checkPassword(candidate: string) {
-  if (!adminConfigured()) return false;
-  return safeEqual(candidate, process.env.ADMIN_PASSWORD!);
+/* ── Étape 2FA en attente ───────────────────────────────────
+   Après un mot de passe correct, un jeton signé de 5 minutes prouve que l'étape 1 est faite.
+   Il est lié à la date du dernier changement de mot de passe : il devient invalide si le
+   mot de passe change entre-temps. */
+
+export function createPendingToken(passwordChangedAt: Date, now = Date.now()) {
+  const payload = `p1.${Math.floor(now / 1000) + PENDING_DURATION_S}.${randomToken(16)}`;
+  return `${payload}.${sign(`${payload}.${passwordChangedAt.getTime()}`)}`;
 }
 
-export function createSessionToken(now = Date.now()) {
-  const expires = Math.floor(now / 1000) + SESSION_DURATION_S;
-  const payload = `v1.${expires}`;
-  return `${payload}.${sign(payload)}`;
-}
-
-export function verifySessionToken(token: string | undefined, now = Date.now()) {
-  if (!token || !adminConfigured()) return false;
+export function verifyPendingToken(token: string | undefined, passwordChangedAt: Date, now = Date.now()) {
+  if (!token) return false;
   const parts = token.split(".");
-  if (parts.length !== 3 || parts[0] !== "v1") return false;
-  const [version, expires, signature] = parts;
-  if (!safeEqual(signature, sign(`${version}.${expires}`))) return false;
-  const exp = Number(expires);
+  if (parts.length !== 4 || parts[0] !== "p1") return false;
+  const payload = parts.slice(0, 3).join(".");
+  if (!safeEqual(parts[3], sign(`${payload}.${passwordChangedAt.getTime()}`))) return false;
+  const exp = Number(parts[1]);
   return Number.isFinite(exp) && exp > Math.floor(now / 1000);
 }
-
-export const sessionCookieOptions = {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "strict" as const,
-  path: "/admin",
-  maxAge: SESSION_DURATION_S,
-};
