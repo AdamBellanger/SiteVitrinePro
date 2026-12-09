@@ -1,14 +1,22 @@
 "use server";
 
+import { after } from "next/server";
 import { getProjectType } from "@/config/pricing.config";
+import { site } from "@/content/site";
+import { QuoteAdminEmail } from "@/emails/quote-admin";
+import { QuoteClientEmail } from "@/emails/quote-client";
+import { notifyAddress, sendMail } from "@/lib/mail";
 import { computeEstimate, hasContentStep, type Estimate } from "@/lib/pricing/engine";
+import { quotePdfFilename, renderQuotePdf } from "@/lib/quote/pdf";
+import { createQuote } from "@/lib/quote/store";
+import { toQuoteView, type QuoteView } from "@/lib/quote/view";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
 import { contentStepSchema, quoteRequestSchema, type QuoteRequestInput } from "@/lib/validation/quote";
 
 export type SubmitQuoteResult =
   | {
       ok: true;
-      /** Numéro de devis (DEV-AAAA-NNN), attribué à l'enregistrement en base (jalon 4) */
+      /** Numéro de devis (DEV-AAAA-NNN), attribué à l'enregistrement en base */
       reference: string | null;
       projectLabel: string;
       estimate: Pick<Estimate, "lines" | "min" | "max" | "billing">;
@@ -54,17 +62,55 @@ export async function submitQuote(input: QuoteRequestInput): Promise<SubmitQuote
     deadline: data.deadline,
   });
 
-  // 5. Jalon 4 : enregistrement en base, numéro DEV-AAAA-NNN, PDF, e-mails client + notification
-  console.info("[devis] nouvelle demande", {
-    type: data.projectType,
-    email: data.contact.email,
-    fourchette: `${estimate.min}-${estimate.max}`,
-  });
+  // 5. Enregistrement + numéro DEV-AAAA-NNN (dans une transaction)
+  let view: QuoteView;
+  try {
+    view = toQuoteView(await createQuote(data, estimate));
+  } catch (error) {
+    console.error("[devis] enregistrement impossible", error);
+    return {
+      ok: false,
+      message: `Votre demande n'a pas pu être enregistrée, désolé. Réessayez dans un instant ou écrivez-moi à ${site.contact.email}.`,
+    };
+  }
+
+  // 6. PDF + e-mails après la réponse : le visiteur n'attend pas. La demande étant déjà
+  //    enregistrée, un e-mail en échec ne fait rien perdre (elle reste visible dans l'admin).
+  after(() => deliverQuote(view));
 
   return {
     ok: true,
-    reference: null,
+    reference: view.number,
     projectLabel: getProjectType(data.projectType).label,
     estimate: { lines: estimate.lines, min: estimate.min, max: estimate.max, billing: estimate.billing },
   };
+}
+
+async function deliverQuote(quote: QuoteView) {
+  let attachments: { filename: string; content: Buffer; contentType: string }[] = [];
+  try {
+    attachments = [{ filename: quotePdfFilename(quote), content: await renderQuotePdf(quote), contentType: "application/pdf" }];
+  } catch (error) {
+    console.error(`[devis] ${quote.number} : génération du PDF impossible`, error);
+  }
+
+  const results = await Promise.allSettled([
+    sendMail({
+      to: quote.client.email,
+      replyTo: site.contact.email,
+      subject: `Votre devis ${quote.number} : ${quote.projectLabel}`,
+      react: QuoteClientEmail({ quote }),
+      attachments,
+    }),
+    sendMail({
+      to: notifyAddress,
+      replyTo: quote.client.email,
+      subject: `[Devis ${quote.number}] ${quote.projectLabel} · ${quote.client.name}`,
+      react: QuoteAdminEmail({ quote }),
+      attachments,
+    }),
+  ]);
+  results.forEach((r, i) => {
+    if (r.status === "rejected") console.error(`[devis] ${quote.number} : e-mail ${i === 0 ? "client" : "notification"} en échec`, r.reason);
+  });
 }

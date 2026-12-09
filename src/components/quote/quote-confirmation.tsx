@@ -46,7 +46,16 @@ function Confirmation() {
         {summary?.email && (
           <>
             {" "}
-            Un e-mail de confirmation part à <strong className="font-semibold text-ink">{summary.email}</strong>.
+            {summary.reference ? (
+              <>
+                Votre devis estimatif <strong className="tabular font-semibold text-ink">n° {summary.reference}</strong> part en
+                PDF à <strong className="font-semibold text-ink">{summary.email}</strong>.
+              </>
+            ) : (
+              <>
+                Un e-mail de confirmation part à <strong className="font-semibold text-ink">{summary.email}</strong>.
+              </>
+            )}
           </>
         )}{" "}
         Je vous réponds personnellement {site.promises.responseTimeLong}.

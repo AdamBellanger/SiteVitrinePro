@@ -1,8 +1,13 @@
 "use server";
 
+import { after } from "next/server";
 import { z } from "zod";
+import { site } from "@/content/site";
+import { ContactAdminEmail } from "@/emails/contact-admin";
+import { db } from "@/lib/db";
+import { notifyAddress, sendMail } from "@/lib/mail";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
-import { contactSchema, type ContactInput } from "@/lib/validation/contact";
+import { contactSchema, contactSubjects, type ContactInput } from "@/lib/validation/contact";
 
 export type ContactResult =
   | { ok: true }
@@ -33,8 +38,32 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
     };
   }
 
-  // 4. Envoi : branché sur le service d'e-mail au jalon 4 (Resend / SMTP)
-  console.info("[contact] nouveau message", { from: parsed.data.email, subject: parsed.data.subject });
+  // 4. Enregistrement (le message n'est jamais perdu, même si l'e-mail échoue)
+  const { name, email, subject, message } = parsed.data;
+  const subjectLabel = contactSubjects.find((s) => s.id === subject)?.label ?? subject;
+  try {
+    await db.contactMessage.create({ data: { name, email, subject, message } });
+  } catch (error) {
+    console.error("[contact] enregistrement impossible", error);
+    return {
+      ok: false,
+      message: `Votre message n'a pas pu être envoyé, désolé. Écrivez-moi directement à ${site.contact.email}.`,
+    };
+  }
+
+  // 5. Notification à Adam, après la réponse
+  after(async () => {
+    try {
+      await sendMail({
+        to: notifyAddress,
+        replyTo: email,
+        subject: `[Contact] ${subjectLabel} · ${name}`,
+        react: ContactAdminEmail({ name, email, subjectLabel, message }),
+      });
+    } catch (error) {
+      console.error("[contact] notification en échec", error);
+    }
+  });
 
   return { ok: true };
 }

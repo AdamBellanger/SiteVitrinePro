@@ -1,0 +1,71 @@
+// Base de données du site : demandes de devis et messages de contact.
+// Montants en euros entiers (TVA non applicable, art. 293 B du CGI).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Quote {
+  id         String   @id @default(cuid())
+  /// Numéro lisible, unique et chronologique : DEV-2026-001
+  number     String   @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  validUntil DateTime
+  /// nouveau | envoye | accepte | refuse
+  status     String   @default("nouveau")
+
+  projectType String
+  /// Identifiants des options choisies
+  features    Json
+  /// Réponses de l'étape « Contenu & design » (logo, textes, photos)
+  content     Json?
+  deadline    String
+  budget      String?
+
+  name    String
+  email   String
+  phone   String?
+  company String?
+  message String?
+
+  /// one-off | monthly
+  billing    String
+  /// Lignes chiffrées au moment de la demande (libellé + montant), figées pour le PDF
+  lines      Json
+  subtotal   Int
+  multiplier Float
+  total      Int
+  min        Int
+  max        Int
+  deposit    Int
+
+  /// Notes privées d'Adam (espace admin)
+  notes String?
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+/// Compteur par année pour la numérotation sans trou des devis
+model QuoteCounter {
+  year  Int @id
+  value Int @default(0)
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String
+  email     String
+  subject   String
+  message   String
+  handled   Boolean  @default(false)
+
+  @@index([createdAt])
+}

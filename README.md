@@ -7,11 +7,37 @@ Site vitrine + configurateur de devis pour l'activité de développeur web freel
 ## Démarrer
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # build de production
+cp .env.example .env   # puis complétez les valeurs (voir commentaires du fichier)
+npm install            # génère aussi le client Prisma
+npm run db:deploy      # crée / met à jour la base SQLite (data/site.db)
+npm run dev            # http://localhost:3000
+npm run build          # build de production
 npm run lint
 ```
+
+## Devis : base de données, PDF et e-mails
+
+À chaque demande envoyée depuis `/devis` :
+
+1. la demande est validée côté serveur (Zod, pot de miel, 3 demandes / 10 min / IP) et le prix est **recalculé** ;
+2. elle est enregistrée en base avec un numéro continu **DEV-AAAA-NNN** (`src/lib/quote/store.ts`) ;
+3. après la réponse au visiteur : génération du **PDF** (`src/lib/quote/pdf.tsx`), e-mail au client avec le PDF
+   (`src/emails/quote-client.tsx`) et notification à Adam (`src/emails/quote-admin.tsx`).
+
+Les messages du formulaire de contact sont aussi enregistrés en base puis notifiés par e-mail.
+
+**Sans `SMTP_USER` / `SMTP_PASS`**, aucun e-mail ne part : ils sont écrits dans `data/outbox/` (HTML + PDF), pratique
+pour relire le rendu en développement.
+
+| Commande             | Rôle                                                      |
+| -------------------- | --------------------------------------------------------- |
+| `npm run db:migrate` | après une modification de `prisma/schema.prisma` (dev)    |
+| `npm run db:deploy`  | applique les migrations (production)                      |
+| `npm run db:studio`  | interface web pour consulter / corriger la base           |
+
+**Passer à PostgreSQL** : dans `prisma/schema.prisma`, `provider = "postgresql"` ; remplacer
+`@prisma/adapter-better-sqlite3` par `@prisma/adapter-pg` dans `src/lib/db.ts` ; `DATABASE_URL=postgresql://…` ;
+supprimer `prisma/migrations` puis `npm run db:migrate`.
 
 ## Où modifier quoi
 

@@ -50,3 +50,6 @@ next-env.d.ts
 # tests
 /test-results/
 /playwright-report/
+
+# client Prisma généré (npm run db:generate)
+/src/generated/

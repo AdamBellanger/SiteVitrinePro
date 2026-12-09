@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
 import { Fill } from "@/components/ui/todo";
-import { site, TODO } from "@/content/site";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
@@ -11,8 +11,11 @@ export const metadata: Metadata = {
 
 const { legal, contact } = site;
 
-/** {{À COMPLÉTER}} — prestataire d'envoi des e-mails, choisi au jalon 4 (Resend ou serveur SMTP) */
-const emailProvider = TODO;
+/**
+ * Prestataire d'envoi des e-mails (variables SMTP_* du fichier .env).
+ * Par défaut Gmail ; à modifier si vous changez de serveur SMTP.
+ */
+const emailProvider = "Google Ireland Limited, service Gmail (Irlande, Union européenne)";
 
 const sections: LegalSection[] = [
   {
@@ -104,7 +107,8 @@ const sections: LegalSection[] = [
             <strong>Hébergement</strong> : {legal.host.name} (Allemagne, Union européenne).
           </li>
           <li>
-            <strong>Envoi des e-mails</strong> : <Fill value={emailProvider} hint="(prestataire d'envoi des e-mails et pays)" />
+            <strong>Envoi des e-mails</strong> : {emailProvider}. Les messages peuvent être traités par Google LLC
+            (États-Unis), dans le cadre du Data Privacy Framework UE–États-Unis.
           </li>
         </ul>
         <p>

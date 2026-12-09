@@ -20,7 +20,7 @@ Fichier : `src/content/site.ts`
 - [ ] **Médiateur de la consommation** (`legal.mediator` : nom, adresse, site). Obligatoire dès qu'un particulier peut être client. Il faut adhérer à un médiateur agréé (liste officielle sur economie.gouv.fr, rubrique « médiation de la consommation »).
 - [ ] **Assurance RC Pro** (`legal.insurance` : assureur + n° de contrat). Si vous n'en avez pas, mettez `null` : la rubrique disparaît.
 - [ ] **Date de mise à jour des pages juridiques** (`legal.updatedAt`, ex. « 15 janvier 2027 »)
-- [ ] **Prestataire d'envoi des e-mails** dans `src/app/confidentialite/page.tsx` (`emailProvider`). Il sera choisi au jalon 4 : Resend ou votre propre serveur SMTP.
+- [ ] **E-mails** : dans le `.env` du serveur, renseignez `SMTP_USER` (votre Gmail) et `SMTP_PASS` (mot de passe d'application Google, le même principe que pour votre portfolio). Sans eux, rien ne part : les e-mails sont seulement enregistrés dans `data/outbox/`. Si vous quittez Gmail, mettez à jour `emailProvider` dans `src/app/confidentialite/page.tsx`.
 - [ ] **Faire relire les CGV** (`src/app/cgv/page.tsx`) par un juriste ou votre CCI / chambre des métiers. Elles sont rédigées avec soin, mais une relecture est recommandée avant de signer vos premiers devis.
 
 ## 2. Vos tarifs
