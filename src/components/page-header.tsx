@@ -22,7 +22,7 @@ export function PageHeader({ crumb, eyebrow, title, intro, children, className }
         <nav aria-label="Fil d'Ariane">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-ink-muted">
             <li>
-              <Link href="/" className="inline-flex min-h-tap items-center hover:text-ink sm:min-h-0">
+              <Link href="/" className="inline-flex min-h-tap items-center hover:text-ink sm:min-h-6">
                 Accueil
               </Link>
             </li>

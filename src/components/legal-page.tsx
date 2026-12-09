@@ -21,7 +21,7 @@ export function LegalPage({
   return (
     <>
       <PageHeader crumb={crumb} title={title} intro={intro} />
-      <Container className="grid gap-12 py-section lg:grid-cols-[15rem_1fr] lg:gap-20">
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-12 py-section lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20">
         <nav aria-label="Sommaire" className="lg:sticky lg:top-28 lg:self-start">
           <p className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Sommaire</p>
           <ol className="mt-3 space-y-0.5 border-l border-line text-sm">
@@ -39,7 +39,7 @@ export function LegalPage({
           </ol>
         </nav>
 
-        <div className="prose-site">
+        <div className="prose-site break-words">
           {sections.map((s, i) => (
             <section key={s.id} aria-labelledby={s.id} className={i === 0 ? "" : "pt-2"}>
               <h2 id={s.id} className={i === 0 ? "!mt-0" : undefined}>

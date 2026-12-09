@@ -11,6 +11,7 @@ import { quotePdfFilename, renderQuotePdf } from "@/lib/quote/pdf";
 import { createQuote } from "@/lib/quote/store";
 import { toQuoteView, type QuoteView } from "@/lib/quote/view";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
+import { purgeExpiredData } from "@/lib/retention";
 import { contentStepSchema, quoteRequestSchema, type QuoteRequestInput } from "@/lib/validation/quote";
 
 export type SubmitQuoteResult =
@@ -77,6 +78,8 @@ export async function submitQuote(input: QuoteRequestInput): Promise<SubmitQuote
   // 6. PDF + e-mails après la réponse : le visiteur n'attend pas. La demande étant déjà
   //    enregistrée, un e-mail en échec ne fait rien perdre (elle reste visible dans l'admin).
   after(() => deliverQuote(view));
+  // Durées de conservation RGPD : nettoyage des anciennes demandes (au plus une fois par jour)
+  after(() => purgeExpiredData().catch((error) => console.error("[rgpd] purge en échec", error)));
 
   return {
     ok: true,

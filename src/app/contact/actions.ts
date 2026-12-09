@@ -7,6 +7,7 @@ import { ContactAdminEmail } from "@/emails/contact-admin";
 import { db } from "@/lib/db";
 import { notifyAddress, sendMail } from "@/lib/mail";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
+import { purgeExpiredData } from "@/lib/retention";
 import { contactSchema, contactSubjects, type ContactInput } from "@/lib/validation/contact";
 
 export type ContactResult =
@@ -63,6 +64,7 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
     } catch (error) {
       console.error("[contact] notification en échec", error);
     }
+    await purgeExpiredData().catch((error) => console.error("[rgpd] purge en échec", error));
   });
 
   return { ok: true };
