@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Fraunces } from "next/font/google";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -46,20 +44,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${fraunces.variable} ${figtree.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
-        <a
-          href="#contenu"
-          className="sr-only z-50 rounded-full bg-ink px-5 py-3 font-semibold text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-        >
-          Aller au contenu
-        </a>
-        <SiteHeader />
-        <main id="contenu" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
-        <SiteFooter />
-      </body>
+    <html
+      lang="fr"
+      className={`${fraunces.variable} ${figtree.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

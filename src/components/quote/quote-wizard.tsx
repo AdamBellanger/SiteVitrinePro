@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronUp, CircleAlert, RotateCcw } from "lucide
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
-import { submitQuote } from "@/app/devis/actions";
+import { submitQuote } from "@/app/(site)/devis/actions";
 import { Button } from "@/components/ui/button";
 import { pricingConfig, type ProjectTypeId } from "@/config/pricing.config";
 import { computeEstimate, featuresFor, hasContentStep } from "@/lib/pricing/engine";

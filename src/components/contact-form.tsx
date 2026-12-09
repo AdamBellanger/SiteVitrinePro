@@ -5,7 +5,7 @@ import { CircleAlert, CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
-import { sendContactMessage } from "@/app/contact/actions";
+import { sendContactMessage } from "@/app/(site)/contact/actions";
 import { Button } from "@/components/ui/button";
 import { Field, Honeypot, Input, Select, Textarea } from "@/components/ui/field";
 import { contactSchema, contactSubjects, type ContactData, type ContactInput } from "@/lib/validation/contact";

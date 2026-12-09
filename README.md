@@ -39,6 +39,21 @@ pour relire le rendu en développement.
 `@prisma/adapter-better-sqlite3` par `@prisma/adapter-pg` dans `src/lib/db.ts` ; `DATABASE_URL=postgresql://…` ;
 supprimer `prisma/migrations` puis `npm run db:migrate`.
 
+## Espace admin (`/admin`)
+
+Accessible avec le mot de passe `ADMIN_PASSWORD` (+ `ADMIN_SESSION_SECRET` pour signer les sessions, voir
+`.env.example`). Sans ces deux variables, l'espace est désactivé.
+
+- **Devis** : compteurs (à traiter, envoyés, signés), filtre par statut, fiche détaillée avec le chiffrage,
+  les coordonnées, le statut (nouveau → envoyé → accepté / refusé), des notes privées, le PDF à télécharger,
+  un bouton « Répondre » (e-mail pré-rempli) et la suppression (droit à l'effacement RGPD).
+- **Messages** : messages du formulaire de contact, à marquer comme traités ou à supprimer.
+
+Sécurité : session de 8 h dans un cookie `httpOnly` signé (HMAC-SHA256, `SameSite=Strict`, limité à `/admin`),
+5 essais de mot de passe par quart d'heure et par IP, pages non indexées et jamais mises en cache. Le filtre
+`src/proxy.ts` redirige les visiteurs non connectés, et chaque page, action et route revérifie la session
+(`src/lib/admin/auth.ts`).
+
 ## Où modifier quoi
 
 | Je veux changer…                         | Fichier                                  |
@@ -52,7 +67,7 @@ supprimer `prisma/migrations` puis `npm run db:migrate`.
 | FAQ                                      | `src/content/faq.ts`                     |
 | Page Tarifs (inclus / non inclus, FAQ)   | `src/content/tarifs.ts`                  |
 | Page À propos (parcours, photo, valeurs) | `src/content/about.ts`                   |
-| Mentions légales, CGV, confidentialité   | `src/app/<page>/page.tsx` + `site.ts`    |
+| Mentions légales, CGV, confidentialité   | `src/app/(site)/<page>/page.tsx` + `site.ts` |
 | Couleurs, typographie, rayons, ombres    | `src/app/globals.css` (design tokens)    |
 
 **Liste de tout ce qu'il reste à renseigner : [TODO.md](TODO.md).**

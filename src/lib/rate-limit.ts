@@ -24,6 +24,11 @@ export function rateLimit(key: string, { limit, windowMs }: { limit: number; win
   return { ok: true as const };
 }
 
+/** Remet un compteur à zéro (ex. connexion réussie : seuls les échecs consécutifs comptent). */
+export function resetRateLimit(key: string) {
+  buckets.delete(key);
+}
+
 /** IP du client, transmise par le reverse proxy (Caddy / Traefik) */
 export async function getClientIp() {
   const h = await headers();
