@@ -1,7 +1,7 @@
 "use server";
 
 import { after } from "next/server";
-import { z } from "zod";
+import { z } from "@/lib/validation/zod";
 import { site } from "@/content/site";
 import { ContactAdminEmail } from "@/emails/contact-admin";
 import { db } from "@/lib/db";

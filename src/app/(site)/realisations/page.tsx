@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHeader } from "@/components/page-header";
 import { ProjectCard } from "@/components/project-card";
@@ -6,12 +7,12 @@ import { Container } from "@/components/ui/layout";
 import { projects } from "@/content/projects";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Réalisations : sites et applications web",
   description:
     "Projets réalisés : contexte, solution mise en place et résultat obtenu, avec les technologies utilisées.",
-  alternates: { canonical: "/realisations" },
-};
+  path: "/realisations",
+});
 
 export default function RealisationsPage() {
   return (

@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { z } from "zod";
+import { z } from "@/lib/validation/zod";
 import { requireAdmin } from "@/lib/admin/auth";
 import { composableKinds } from "@/lib/client-mail/kinds";
 import { syncInbox } from "@/lib/client-mail/inbox";

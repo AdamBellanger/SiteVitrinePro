@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { z } from "zod";
+import { z } from "@/lib/validation/zod";
 import {
   confirmTotpSetup,
   passwordProblem,

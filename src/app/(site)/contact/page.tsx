@@ -1,4 +1,5 @@
 import { ArrowRight, Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
@@ -7,11 +8,12 @@ import { Container } from "@/components/ui/layout";
 import { primaryCta } from "@/content/navigation";
 import { site, socialLinks } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: `Une question sur votre projet de site internet ? Écrivez-moi, je vous réponds personnellement ${site.promises.responseTimeLong}. Partout en France, à distance.`,
-  alternates: { canonical: "/contact" },
-};
+  description:
+    `Une question sur votre projet de site internet ? Écrivez-moi, je vous réponds personnellement ${site.promises.responseTimeLong}. Partout en France, à distance.`,
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

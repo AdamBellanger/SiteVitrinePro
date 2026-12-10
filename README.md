@@ -84,6 +84,38 @@ Mot de passe ou téléphone perdus (sans code de secours) : `npm run admin:reset
 Le blocage par IP repose sur l'en-tête `X-Forwarded-For` posé par le reverse proxy (Caddy / Traefik) : le conteneur
 Next.js ne doit jamais être exposé directement sur Internet (port 3000 fermé, accès uniquement via le proxy).
 
+## Référencement
+
+- `sitemap.xml` et `robots.txt` générés (`src/app/sitemap.ts`, `src/app/robots.ts`) : pages publiques seulement ;
+  `/admin`, `/devis/accepter` et `/devis/merci` sont exclus et marqués `noindex`.
+- Chaque page publique : titre, description, URL canonique et aperçu de partage (`pageMetadata` dans `src/lib/seo.ts`).
+- Image de partage (LinkedIn, WhatsApp…) générée par `src/app/opengraph-image.tsx` avec la photo `src/assets/og-photo.jpg`.
+- Données structurées schema.org sur l'accueil (entreprise, fondateur, prestations et prix de départ) :
+  uniquement des faits, aucun avis ni note. Elles suivent `site.ts` et `pricing.config.ts`.
+- **En production, `NEXT_PUBLIC_SITE_URL` doit être l'adresse définitive (https://…)** : elle sert aux URL canoniques,
+  au plan du site et aux liens des e-mails.
+
+## Tests
+
+```bash
+npm test           # tests unitaires (Vitest) : prix, validation, 2FA/chiffrement, lien d'acceptation, relève des e-mails
+npm run test:e2e   # tests de bout en bout (Playwright) : ~3 min, compile le site puis le lance sur le port 3100
+```
+
+Les tests de bout en bout couvrent le parcours devis, le formulaire de contact, chaque page publique
+(référencement, absence d'erreur, affichage mobile, accessibilité WCAG 2.1 AA en mode clair **et** sombre avec axe),
+les échanges clients de l'admin (envoi du devis, acceptation en ligne, avancement, réponses) et un test d'intrusion de
+l'admin (injection SQL, XSS, CSRF, vol et fixation de session, rejeu de code 2FA, redirections ouvertes, force brute,
+en-têtes de sécurité).
+
+Ils tournent sur **leurs propres bases** (`data/test.db`, `data/e2e.db`, recréées à chaque lancement) avec un compte
+admin de test et SMTP désactivé : la vraie base, le vrai compte admin et la vraie boîte mail ne sont jamais touchés.
+Les e-mails de test sont écrits dans `data/outbox/`.
+
+> Après `npm run test:e2e`, relancez `npm run build` avant un `npm start` local : la compilation de test pointe vers le port 3100.
+
+Premier lancement : `npx playwright install chromium`.
+
 ## Où modifier quoi
 
 | Je veux changer…                         | Fichier                                  |
@@ -108,4 +140,6 @@ Les contenus marqués `{{À COMPLÉTER}}` avec `draft: true` sont visibles en d�
 
 - Polices : Fraunces (titres) + Figtree (texte), auto-hébergées via `next/font`.
 - Couleurs : papier `#f8f6f1`, encre `#14171c`, vert Seine `#0f5b53` (principale), brique `#b4441b` (accent ponctuel).
+- Mode sombre : suit le réglage du téléphone/ordinateur, bouton soleil/lune dans l'en-tête pour forcer clair ou sombre
+  (choix mémorisé, appliqué avant l'affichage : aucun flash).
 - Contrastes vérifiés WCAG AA : encre/papier 16,6:1 · texte secondaire 6,4:1 · blanc sur vert 7,9:1 · brique/papier 5,1:1.

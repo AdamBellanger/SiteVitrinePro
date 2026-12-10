@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Fraunces } from "next/font/google";
 import { site } from "@/content/site";
+import { homeDescription, homeTitle } from "@/lib/seo";
 import "./globals.css";
 
 /** Titres : serif chaleureuse à axe optique, évoque l'artisanat et le soin du détail. */
@@ -21,11 +22,10 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Création de site web sur mesure | ${site.name}, développeur freelance`,
+    default: homeTitle,
     template: `%s | ${site.name}`,
   },
-  description:
-    "Sites vitrines, boutiques en ligne et applications sur mesure pour les TPE, artisans, commerçants et associations, partout en France. Développeur basé à Rouen. Estimation immédiate, devis gratuit sous 48 h.",
+  description: homeDescription,
   applicationName: site.name,
   authors: [{ name: site.name }],
   openGraph: {
@@ -36,8 +36,14 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
+/** Choix enregistré par le bouton clair/sombre, sinon réglage du système (suivi en direct). */
+const themeScript = `(function(){try{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),s=function(){var t=localStorage.getItem("theme");d.dataset.theme=t==="dark"||t==="light"?t:m.matches?"dark":"light"};s();m.addEventListener("change",s)}catch(e){}})()`;
+
 export const viewport: Viewport = {
-  themeColor: "#f8f6f1",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f6f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1214" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -46,9 +52,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
+      data-theme="light"
       data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${figtree.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Thème appliqué avant l'affichage (choix enregistré, sinon réglage du système) : pas de flash */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

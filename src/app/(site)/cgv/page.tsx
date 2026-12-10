@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
 import { Fill } from "@/components/ui/todo";
@@ -6,11 +7,12 @@ import { pricingConfig as p } from "@/config/pricing.config";
 import { site } from "@/content/site";
 import { formatEuro } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Conditions générales de vente",
-  description: "Conditions générales de vente des prestations de création de sites internet, d'applications web et de maintenance.",
-  alternates: { canonical: "/cgv" },
-};
+  description:
+    "Conditions générales de vente des prestations de création de sites internet, d'applications web et de maintenance.",
+  path: "/cgv",
+});
 
 const { legal, contact } = site;
 const deposit = Math.round(p.depositRate * 100);

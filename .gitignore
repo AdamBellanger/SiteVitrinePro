@@ -53,3 +53,6 @@ next-env.d.ts
 
 # client Prisma généré (npm run db:generate)
 /src/generated/
+
+# Tests de bout en bout (session admin de test)
+/tests/e2e/.auth/

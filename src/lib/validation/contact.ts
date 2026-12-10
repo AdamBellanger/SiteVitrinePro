@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/validation/zod";
 
 /** Schéma partagé navigateur + serveur : mêmes règles, mêmes messages en français. */
 

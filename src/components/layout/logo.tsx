@@ -7,7 +7,6 @@ export function Logo({ inverse, className }: { inverse?: boolean; className?: st
     <Link
       href="/"
       className={cn("group inline-flex min-h-tap items-center gap-2.5 sm:gap-3", className)}
-      aria-label={`${site.name}, retour à l'accueil`}
     >
       <span
         aria-hidden="true"
@@ -24,6 +23,8 @@ export function Logo({ inverse, className }: { inverse?: boolean; className?: st
           Développeur web freelance
         </span>
       </span>
+      {/* Le nom accessible contient le texte visible (WCAG 2.5.3) */}
+      <span className="sr-only">, accueil</span>
     </Link>
   );
 }

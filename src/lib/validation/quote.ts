@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/validation/zod";
 import { pricingConfig as p, type ProjectTypeId } from "@/config/pricing.config";
 
 /**

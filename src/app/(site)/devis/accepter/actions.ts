@@ -2,7 +2,7 @@
 
 import { createElement } from "react";
 import { after } from "next/server";
-import { z } from "zod";
+import { z } from "@/lib/validation/zod";
 import { site } from "@/content/site";
 import { ClientMessageEmail } from "@/emails/client-message";
 import { newMessageId, recordAutomaticEmail } from "@/lib/client-mail/send";

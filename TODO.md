@@ -52,6 +52,7 @@ Les prix ont été baissés en décembre 2026, d'après le marché : site vitrin
 
 ## 4. Plus tard (non bloquant)
 
+- [ ] Déclarer le site dans **Google Search Console** et y envoyer le plan du site (`https://votre-domaine/sitemap.xml`)
 - [ ] Créer la fiche **Google Business Profile** (référencement local Rouen)
 - [ ] Choisir un outil de **statistiques respectueux** (Plausible ou Umami). Si vous l'activez, mettez à jour la rubrique « Cookies » de la politique de confidentialité.
 - [ ] Ouvrir un **compte bancaire dédié** à l'activité (obligatoire pour une micro-entreprise au-delà de 10 000 € de chiffre d'affaires annuel, deux années de suite)

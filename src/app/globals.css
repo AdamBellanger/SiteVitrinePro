@@ -22,7 +22,7 @@
   /* Texte */
   --ink: #14171c; /* 16.6:1 sur paper */
   --ink-muted: #535a64; /* 6.4:1 sur paper */
-  --ink-subtle: #6a707a; /* 4.6:1 sur paper — petits textes secondaires uniquement */
+  --ink-subtle: #62686f; /* 5.2:1 sur paper, 4.7:1 sur surface-2 — petits textes secondaires */
   --ink-inverse: #f8f6f1;
   --ink-inverse-muted: #c9cdd3; /* 11.2:1 sur ink-block */
 
@@ -58,7 +58,7 @@
   color-scheme: light;
 }
 
-/* Mode sombre — tokens prêts, activé via data-theme="dark" (sélecteur ajouté au jalon 6) */
+/* Mode sombre — data-theme="dark" posé par le script de src/app/layout.tsx (bouton ou réglage du système) */
 :root[data-theme="dark"] {
   --paper: #0f1214;
   --surface: #181c1f;

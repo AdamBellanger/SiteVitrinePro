@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import { QuoteWizard } from "@/components/quote/quote-wizard";
 import { Container } from "@/components/ui/layout";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Devis en ligne : estimez le prix de votre site en 2 minutes",
   description:
     "Configurez votre projet de site internet en quelques clics et obtenez immédiatement une fourchette de prix. Devis ferme gratuit sous 48 h, sans engagement.",
-  alternates: { canonical: "/devis" },
-};
+  path: "/devis",
+});
 
 const trust = [
   { icon: Clock, text: "2 minutes" },

@@ -3,12 +3,14 @@ import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
 import { Fill } from "@/components/ui/todo";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Mentions légales",
-  description: "Mentions légales du site : éditeur, hébergeur, propriété intellectuelle.",
-  alternates: { canonical: "/mentions-legales" },
-};
+  description:
+    "Mentions légales du site : éditeur, hébergeur, propriété intellectuelle.",
+  path: "/mentions-legales",
+});
 
 const { legal, contact } = site;
 

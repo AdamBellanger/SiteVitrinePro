@@ -7,12 +7,14 @@ import { Section, SectionHeader } from "@/components/ui/layout";
 import { intro, photo, skills, story, values, workingWay } from "@/content/about";
 import { site } from "@/content/site";
 import { showDrafts } from "@/lib/drafts";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "À propos : Adam Bellanger, développeur web freelance",
-  description: `Développeur web freelance basé à ${site.location.city}. Mon parcours, ma façon de travailler et ce qui compte pour moi.`,
-  alternates: { canonical: "/a-propos" },
-};
+  description:
+    `Développeur web freelance basé à ${site.location.city}. Mon parcours, ma façon de travailler et ce qui compte pour moi.`,
+  path: "/a-propos",
+});
 
 /** Masque les {{À COMPLÉTER : …}} en production, les surligne en développement. */
 function Paragraph({ text }: { text: string }) {

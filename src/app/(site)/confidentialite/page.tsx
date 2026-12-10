@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
 import { Fill } from "@/components/ui/todo";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Politique de confidentialité",
-  description: "Quelles données sont collectées, pourquoi, combien de temps, et comment exercer vos droits (RGPD).",
-  alternates: { canonical: "/confidentialite" },
-};
+  description:
+    "Quelles données sont collectées, pourquoi, combien de temps, et comment exercer vos droits (RGPD).",
+  path: "/confidentialite",
+});
 
 const { legal, contact } = site;
 

@@ -11,13 +11,14 @@ import { pricingConfig as p, type ProjectTypeId } from "@/config/pricing.config"
 import { site } from "@/content/site";
 import { included, notIncluded, paymentTerms, tarifsFaq } from "@/content/tarifs";
 import { formatEuro } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tarifs et méthode : prix d'un site internet, sans surprise",
   description:
     "Combien coûte un site internet ? Prix de départ, options, ce qui est inclus ou non, acompte et modalités de paiement : tout est affiché, en toute transparence.",
-  alternates: { canonical: "/tarifs" },
-};
+  path: "/tarifs",
+});
 
 const typeLabel = Object.fromEntries(p.projectTypes.map((t) => [t.id, t.label])) as Record<ProjectTypeId, string>;
 const oneOffOptions = p.features.filter((f) => !f.appliesTo.includes("maintenance"));

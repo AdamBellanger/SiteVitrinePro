@@ -8,13 +8,14 @@ import { IconTile } from "@/components/ui/card";
 import { Container, Section, SectionHeader } from "@/components/ui/layout";
 import { includedEverywhere, services } from "@/content/services";
 import { formatEuro } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services : création de site vitrine, boutique en ligne, application web",
   description:
     "Site vitrine, application web sur mesure, boutique en ligne, refonte et maintenance. Pour chaque prestation : pour qui, ce qui est inclus, le délai et le prix de départ.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

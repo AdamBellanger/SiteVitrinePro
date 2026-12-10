@@ -11,6 +11,7 @@ import type { ServiceIcon as ServiceIconName } from "@/content/services";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
+import { ThemeToggle } from "./theme-toggle";
 
 export type MegaItem = {
   id: string;
@@ -85,6 +86,7 @@ function Header({ megaItems, pathname }: { megaItems: MegaItem[]; pathname: stri
             <span className="hidden xl:inline">{primaryCta.label}</span>
             <ArrowRight className="hidden transition-transform duration-200 group-hover:translate-x-0.5 sm:block" />
           </Link>
+          <ThemeToggle />
           <MobileMenu megaItems={megaItems} pathname={pathname} />
         </div>
       </div>

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
-import { z } from "zod";
+import { z } from "@/lib/validation/zod";
 import { adminAvailable, checkLoginPassword, getAccount, totpEnabled, verifySecondFactor } from "@/lib/admin/account";
 import { getAdminSession, getRequestInfo, LOGIN_PATH, requireAdmin, SECURITY_PATH } from "@/lib/admin/auth";
 import { PENDING_COOKIE, pendingCookieOptions, SESSION_COOKIE, sessionCookieOptions } from "@/lib/admin/cookies";
