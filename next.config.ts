@@ -36,6 +36,14 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Image Docker : serveur autonome (.next/standalone) sans node_modules complet. Activé seulement
+  // par le Dockerfile, pour que `npm start` reste utilisable en local.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
+  // Fichiers lus à l'exécution (fs) que le traçage automatique ne voit pas
+  outputFileTracingIncludes: {
+    "/opengraph-image": ["./src/assets/og-photo.jpg", "./public/fonts/pdf/*.woff"],
+    "/admin/devis/*": ["./public/fonts/pdf/*.woff"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

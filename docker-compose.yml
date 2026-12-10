@@ -1,0 +1,75 @@
+# ──────────────────────────────────────────────────────────────
+#  Mise en production : docker compose up -d --build
+#  - caddy   : seul service exposé (80/443), HTTPS automatique (Let's Encrypt)
+#  - migrate : applique les migrations de la base puis s'arrête
+#  - app     : le site Next.js, joignable uniquement par Caddy (port 3000 jamais publié)
+#  Variables : fichier .env à côté de ce fichier (voir .env.example).
+# ──────────────────────────────────────────────────────────────
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  migrate:
+    build:
+      context: .
+      target: tools
+    image: adam-bellanger-site-tools
+    env_file: .env
+    volumes:
+      - site-data:/app/data
+    restart: "no"
+    logging: *logging
+
+  app:
+    build:
+      context: .
+      target: runner
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?NEXT_PUBLIC_SITE_URL manquant dans .env}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:?NEXT_PUBLIC_CONTACT_EMAIL manquant dans .env}
+    image: adam-bellanger-site
+    env_file: .env
+    volumes:
+      # Base SQLite, e-mails en attente (outbox) et pièces jointes des clients
+      - site-data:/app/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    # Pas de « ports: » : le site n'est accessible que via Caddy. Indispensable, car la limite de
+    # tentatives par IP se fie à l'en-tête X-Forwarded-For posé par Caddy.
+    expose:
+      - "3000"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?SITE_DOMAIN manquant dans .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    logging: *logging
+
+volumes:
+  site-data:
+  caddy-data:
+  caddy-config:

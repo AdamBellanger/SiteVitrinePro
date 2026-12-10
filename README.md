@@ -1,19 +1,51 @@
 # Site freelance — Adam Bellanger
 
-Site vitrine + configurateur de devis pour l'activité de développeur web freelance (Rouen, Normandie).
+Site vitrine, configurateur de devis et espace admin pour l'activité de développeur web freelance
+(clients partout en France, basé à Rouen).
 
-> Documentation complète (installation, variables d'environnement, déploiement Docker) : en cours, jalon 7.
+Next.js 16 (App Router) · TypeScript strict · Tailwind CSS 4 · React Hook Form + Zod · Prisma 7 + SQLite ·
+Nodemailer (SMTP) · @react-pdf · Vitest + Playwright · Docker + Caddy.
 
-## Démarrer
+**Sommaire** : [Installation](#installation-locale) · [Variables d'environnement](#variables-denvironnement) ·
+[Devis](#devis--base-de-données-pdf-et-e-mails) · [Admin](#espace-admin-admin) · [Référencement](#référencement) ·
+[Tests](#tests) · [Mise en ligne](#mise-en-ligne-docker--caddy) · [Où modifier quoi](#où-modifier-quoi)
+
+## Installation locale
+
+Prérequis : **Node.js 24** (ou 22) et npm.
 
 ```bash
 cp .env.example .env   # puis complétez les valeurs (voir commentaires du fichier)
 npm install            # génère aussi le client Prisma
 npm run db:deploy      # crée / met à jour la base SQLite (data/site.db)
 npm run dev            # http://localhost:3000
-npm run build          # build de production
+npm run build          # build de production, puis `npm start`
 npm run lint
 ```
+
+En local, laissez `SMTP_USER` / `SMTP_PASS` vides : les e-mails sont écrits dans `data/outbox/` au lieu de partir.
+
+## Variables d'environnement
+
+Toutes sont décrites dans [.env.example](.env.example) (à copier en `.env`, jamais commité).
+
+| Variable                    | Obligatoire        | Rôle                                                                                     |
+| --------------------------- | ------------------ | ---------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`      | oui                | Adresse publique (`https://…`, sans `/` final) : canoniques, sitemap, liens des e-mails. **Figée au build** |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | oui                | E-mail affiché sur le site et les devis. **Figé au build**                               |
+| `SITE_DOMAIN`               | production         | Domaine seul pour Caddy (`exemple.fr`, sans `https://` ni `www`)                         |
+| `DATABASE_URL`              | non                | Base SQLite, par défaut `file:./data/site.db`                                            |
+| `SMTP_USER` / `SMTP_PASS`   | production         | Compte Gmail + mot de passe d'application. Vides : e-mails écrits dans `data/outbox/`    |
+| `SMTP_HOST` / `SMTP_PORT`   | non                | Autre fournisseur SMTP (défaut Gmail, port 465)                                          |
+| `NOTIFY_TO`                 | non                | Adresse qui reçoit les notifications (défaut : `NEXT_PUBLIC_CONTACT_EMAIL`)              |
+| `IMAP_ENABLED`              | non                | `false` pour ne pas relever les réponses des clients (actif dès que SMTP est configuré)  |
+| `IMAP_HOST` / `IMAP_PORT`   | non                | Autre serveur IMAP (défaut Gmail, port 993)                                              |
+| `ADMIN_PASSWORD`            | oui                | Mot de passe de la **première** connexion à `/admin` (ensuite modifiable dans l'admin)   |
+| `ADMIN_SESSION_SECRET`      | oui                | 32 caractères aléatoires minimum, chiffre le secret 2FA. Ne plus le changer ensuite      |
+| `SHOW_DRAFTS`               | non                | `true` pour afficher les contenus `{{À COMPLÉTER}}` en production (relecture)            |
+
+Générer `ADMIN_SESSION_SECRET` :
+`node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`
 
 ## Devis : base de données, PDF et e-mails
 
@@ -34,6 +66,8 @@ pour relire le rendu en développement.
 | `npm run db:migrate` | après une modification de `prisma/schema.prisma` (dev)    |
 | `npm run db:deploy`  | applique les migrations (production)                      |
 | `npm run db:studio`  | interface web pour consulter / corriger la base           |
+| `npm run db:backup`  | copie de la base dans `data/backups/` (14 dernières gardées) |
+| `npm run admin:reset`| secours : supprime le compte admin (mot de passe + 2FA)   |
 
 **Passer à PostgreSQL** : dans `prisma/schema.prisma`, `provider = "postgresql"` ; remplacer
 `@prisma/adapter-better-sqlite3` par `@prisma/adapter-pg` dans `src/lib/db.ts` ; `DATABASE_URL=postgresql://…` ;
@@ -115,6 +149,137 @@ Les e-mails de test sont écrits dans `data/outbox/`.
 > Après `npm run test:e2e`, relancez `npm run build` avant un `npm start` local : la compilation de test pointe vers le port 3100.
 
 Premier lancement : `npx playwright install chromium`.
+
+## Mise en ligne (Docker + Caddy)
+
+Le site tourne dans Docker sur un serveur Linux (Hetzner Cloud par exemple). Trois services
+([docker-compose.yml](docker-compose.yml)) :
+
+- **caddy** : seul service ouvert sur Internet (ports 80 et 443), certificat HTTPS automatique (Let's Encrypt),
+  redirection `www` → adresse principale, compression ([Caddyfile](Caddyfile)) ;
+- **migrate** : met la base à jour à chaque démarrage, puis s'arrête ;
+- **app** : le site (image légère, utilisateur non root, aucun port publié : joignable uniquement par Caddy).
+
+Les données (base SQLite, pièces jointes des clients, sauvegardes) sont dans le volume Docker `site-data` : elles
+survivent aux mises à jour et aux redémarrages.
+
+### 1. Serveur
+
+- Hetzner Cloud → nouveau serveur **Ubuntu 24.04**, 2 vCPU / 4 Go de RAM suffisent (avec 2 Go, ajoutez du swap :
+  le build Next.js en a besoin). Ajoutez votre clé SSH à la création.
+- Emplacement : **Nuremberg ou Falkenstein** (Allemagne), comme l'indique la politique de confidentialité. Un autre
+  pays impose de modifier la rubrique « Hébergement » de `src/app/(site)/confidentialite/page.tsx`.
+- **Pare-feu** (Hetzner → Firewalls) : autoriser en entrée TCP 22, TCP 80, TCP 443 et UDP 443, rien d'autre.
+- Installez Docker sur le serveur :
+
+  ```bash
+  ssh root@IP_DU_SERVEUR
+  curl -fsSL https://get.docker.com | sh
+  ```
+
+### 2. Nom de domaine
+
+Chez le registraire du domaine, créez deux enregistrements **A** vers l'IPv4 du serveur : `exemple.fr` et
+`www.exemple.fr`. N'ajoutez **pas** d'enregistrement AAAA (IPv6) : sans réglage IPv6 dans Docker, toutes les
+visites IPv6 arriveraient avec la même adresse, et la limite de tentatives par IP ne pourrait plus les distinguer.
+
+Attendez que `ping exemple.fr` réponde avec l'IP du serveur avant l'étape 4 (sinon Caddy ne peut pas obtenir le
+certificat).
+
+### 3. Code et configuration
+
+```bash
+git clone https://github.com/AdamBellanger/SiteVitrinePro.git /opt/site
+cd /opt/site
+cp .env.example .env
+nano .env
+```
+
+Dépôt privé : créez une « Deploy key » (GitHub → Settings → Deploy keys, lecture seule) avec une clé générée sur le
+serveur (`ssh-keygen -t ed25519`), puis clonez avec `git@github.com:AdamBellanger/SiteVitrinePro.git`.
+
+Dans `.env`, au minimum :
+
+```dotenv
+NEXT_PUBLIC_SITE_URL=https://exemple.fr
+NEXT_PUBLIC_CONTACT_EMAIL=votre@adresse.fr
+SITE_DOMAIN=exemple.fr
+SMTP_USER=votre-compte@gmail.com
+SMTP_PASS=motdepassedapplication
+ADMIN_PASSWORD=un-mot-de-passe-long-pour-la-premiere-connexion
+ADMIN_SESSION_SECRET=resultat-de-la-commande-node-ci-dessus
+```
+
+Puis `chmod 600 .env` (lisible par root uniquement).
+
+### 4. Démarrer
+
+```bash
+docker compose up -d --build
+docker compose ps            # app « healthy », caddy « running », migrate « exited (0) »
+```
+
+Le premier build prend quelques minutes. Ouvrez ensuite `https://exemple.fr`, puis `/admin` pour la première
+connexion et la double authentification (voir [Première connexion](#première-connexion)).
+
+### Mettre à jour le site
+
+```bash
+cd /opt/site
+git pull
+docker compose up -d --build
+```
+
+Les migrations de base s'appliquent toutes seules. Après un changement de `NEXT_PUBLIC_SITE_URL` ou
+`NEXT_PUBLIC_CONTACT_EMAIL`, il faut aussi relancer cette commande (ces valeurs sont figées au build).
+
+### Sauvegardes
+
+```bash
+docker compose run --rm migrate npm run db:backup     # copie cohérente, site en marche
+```
+
+Sauvegarde automatique chaque nuit à 3 h (`crontab -e` sur le serveur) :
+
+```cron
+0 3 * * * cd /opt/site && docker compose run --rm migrate npm run db:backup >> /var/log/site-backup.log 2>&1
+```
+
+Les copies restent dans le volume (`data/backups/`, 14 dernières). Pour en garder une **hors du serveur** :
+
+```bash
+docker compose cp app:/app/data/backups ./backups      # sur le serveur
+scp -r root@IP_DU_SERVEUR:/opt/site/backups .           # depuis votre ordinateur
+```
+
+L'option « Backups » de Hetzner (copie quotidienne de tout le serveur) est la solution la plus simple en complément.
+
+Restaurer une sauvegarde :
+
+```bash
+docker compose run --rm migrate ls data/backups                          # choisir la copie
+docker compose stop app
+docker compose run --rm migrate cp data/backups/site-AAAA-MM-JJ….db data/site.db
+docker compose start app
+```
+
+### Commandes utiles
+
+| Besoin                                     | Commande                                              |
+| ------------------------------------------ | ----------------------------------------------------- |
+| Voir les journaux du site                  | `docker compose logs -f app`                          |
+| Redémarrer le site                         | `docker compose restart app`                          |
+| Tout arrêter                               | `docker compose down` (les données sont conservées)   |
+| Mot de passe ou téléphone 2FA perdus       | `docker compose run --rm migrate npm run admin:reset` |
+| Libérer de la place (anciennes images)     | `docker image prune -f`                               |
+
+### En cas de problème
+
+- **Pas de HTTPS / erreur de certificat** : `docker compose logs caddy`. Le plus souvent, le DNS ne pointe pas encore
+  vers le serveur ou le port 80 est fermé dans le pare-feu.
+- **`NEXT_PUBLIC_SITE_URL manquant dans .env`** : la variable est vide, `docker compose` refuse de démarrer.
+- **Les e-mails ne partent pas** : vérifiez `SMTP_USER` / `SMTP_PASS` (mot de passe d'application Gmail, sans espaces),
+  puis `docker compose restart app`.
 
 ## Où modifier quoi
 

@@ -12,6 +12,7 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
+    "db:backup": "node scripts/backup.mjs",
     "admin:reset": "node scripts/admin-reset.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",

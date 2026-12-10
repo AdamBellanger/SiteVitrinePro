@@ -1,0 +1,21 @@
+# Reverse proxy devant le site. Certificat HTTPS obtenu et renouvelé automatiquement.
+# SITE_DOMAIN vient du fichier .env (ex. adambellanger.fr, sans https:// ni www).
+#
+# Les en-têtes de sécurité (CSP, HSTS…) sont posés par Next.js (next.config.ts).
+# Caddy remplace tout X-Forwarded-For envoyé par le visiteur par sa vraie IP : c'est ce que lit
+# la limite de tentatives de connexion côté site.
+
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+
+	# Masque la signature du serveur
+	header -Server
+
+	# Pas de journal d'accès : aucune IP de visiteur conservée sur le serveur (RGPD)
+}
+
+# Adresse avec www : redirection permanente vers l'adresse principale
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}

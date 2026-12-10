@@ -1,0 +1,20 @@
+# Rien de local ni de secret dans l'image : les variables arrivent au démarrage (docker compose)
+.git
+.env*
+!.env.example
+node_modules
+.next
+data
+src/generated
+tests
+playwright.config.ts
+vitest.config.mts
+test-results
+playwright-report
+coverage
+*.tsbuildinfo
+next-env.d.ts
+Dockerfile
+docker-compose.yml
+Caddyfile
+.dockerignore
