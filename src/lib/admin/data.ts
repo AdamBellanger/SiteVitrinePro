@@ -37,8 +37,16 @@ export async function listQuotes(status?: QuoteStatus) {
       total: true,
       min: true,
       max: true,
+      progress: true,
+      _count: { select: { emails: { where: { direction: "in", readAt: null } } } },
     },
   });
+}
+
+/** Réponses de clients pas encore lues (devis + messages) */
+export async function countUnreadReplies() {
+  await requireAdmin();
+  return db.emailMessage.count({ where: { direction: "in", readAt: null } });
 }
 
 /** Montant des devis acceptés (prestations ponctuelles) et récurrent mensuel accepté */
@@ -55,12 +63,40 @@ export async function getQuoteForAdmin(id: string) {
   await requireAdmin();
   const quote = await db.quote.findUnique({ where: { id } });
   if (!quote) return null;
-  return { id: quote.id, updatedAt: quote.updatedAt, notes: quote.notes, view: toQuoteView(quote) };
+  return {
+    id: quote.id,
+    updatedAt: quote.updatedAt,
+    notes: quote.notes,
+    progress: quote.progress,
+    sentAt: quote.sentAt,
+    acceptedIp: quote.acceptedIp,
+    view: toQuoteView(quote),
+  };
+}
+
+/** Historique des e-mails d'un devis ou d'un message ; les réponses reçues sont marquées comme lues. */
+export async function getThread(target: { quoteId: string } | { contactId: string }) {
+  await requireAdmin();
+  const where = "quoteId" in target ? { quoteId: target.quoteId } : { contactId: target.contactId };
+  const emails = await db.emailMessage.findMany({ where, orderBy: { createdAt: "asc" }, take: 300 });
+  if (emails.some((e) => e.direction === "in" && !e.readAt)) {
+    await db.emailMessage.updateMany({ where: { ...where, direction: "in", readAt: null }, data: { readAt: new Date() } });
+  }
+  return emails;
+}
+
+export async function getMessageForAdmin(id: string) {
+  await requireAdmin();
+  return db.contactMessage.findUnique({ where: { id } });
 }
 
 export async function listMessages() {
   await requireAdmin();
-  return db.contactMessage.findMany({ orderBy: [{ handled: "asc" }, { createdAt: "desc" }], take: 500 });
+  return db.contactMessage.findMany({
+    orderBy: [{ handled: "asc" }, { createdAt: "desc" }],
+    take: 500,
+    include: { _count: { select: { emails: true } } },
+  });
 }
 
 export async function countUnhandledMessages() {

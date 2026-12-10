@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ListSkeleton } from "@/components/admin/skeletons";
 import { StatusBadge } from "@/components/admin/status-badge";
+import { Badge } from "@/components/ui/card";
 import { getProjectType, type ProjectTypeId } from "@/config/pricing.config";
 import { getAcceptedTotals, getQuoteCounts, listQuotes } from "@/lib/admin/data";
 import { formatShortDate } from "@/lib/admin/format";
@@ -86,10 +87,27 @@ async function QuotesContent({ searchParams }: Pick<PageProps<"/admin">, "search
                     <span className="block text-xs font-normal text-ink-muted">{formatShortDate(q.createdAt)}</span>
                   </span>
                   <span className="order-first col-span-2 min-w-0 md:order-none md:col-span-1">
-                    <span className="block truncate font-semibold text-ink">{q.name}</span>
+                    <span className="flex items-center gap-2">
+                      <span className="truncate font-semibold text-ink">{q.name}</span>
+                      {q._count.emails > 0 && (
+                        <Badge tone="accent" className="shrink-0">
+                          {q._count.emails} réponse{q._count.emails > 1 ? "s" : ""}
+                        </Badge>
+                      )}
+                    </span>
                     <span className="block truncate text-sm text-ink-muted">{q.company ?? q.email}</span>
                   </span>
-                  <span className="hidden truncate text-sm text-ink-muted md:block">{getProjectType(q.projectType as ProjectTypeId).label}</span>
+                  <span className="hidden min-w-0 text-sm text-ink-muted md:block">
+                    <span className="block truncate">{getProjectType(q.projectType as ProjectTypeId).label}</span>
+                    {q.progress != null && (
+                      <span className="mt-1 flex items-center gap-2" title={`Avancement : ${q.progress} %`}>
+                        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-primary-soft">
+                          <span className="block h-full rounded-full bg-primary" style={{ width: `${q.progress}%` }} />
+                        </span>
+                        <span className="tabular text-xs">{q.progress} %</span>
+                      </span>
+                    )}
+                  </span>
                   <span className="tabular text-right text-sm font-semibold text-ink md:text-left">
                     {formatEuro(q.total)}
                     {monthly && <span className="font-normal text-ink-muted"> / mois</span>}

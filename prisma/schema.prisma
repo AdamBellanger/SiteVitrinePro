@@ -48,6 +48,17 @@ model Quote {
   /// Notes privées d'Adam (espace admin)
   notes String?
 
+  /// Date d'envoi du devis au client (depuis l'admin)
+  sentAt         DateTime?
+  /// Acceptation en ligne (lien signé envoyé au client) : preuve d'acceptation
+  acceptedAt     DateTime?
+  acceptedName   String?
+  acceptedIp     String?
+  /// Avancement du projet (0 à 100), mis à jour par les points d'avancement
+  progress       Int?
+
+  emails EmailMessage[]
+
   @@index([createdAt])
   @@index([status])
 }
@@ -67,7 +78,52 @@ model ContactMessage {
   message   String
   handled   Boolean  @default(false)
 
+  emails EmailMessage[]
+
   @@index([createdAt])
+}
+
+/// Échanges par e-mail avec un client : envoyés depuis l'admin, ou réponses relevées dans la boîte mail.
+/// Supprimés avec le devis ou le message auquel ils sont rattachés (durées de conservation RGPD).
+model EmailMessage {
+  id          String          @id @default(cuid())
+  createdAt   DateTime        @default(now())
+  /// out = envoyé depuis l'admin, in = réponse du client
+  direction   String
+  /// reply | quote | reminder | start | content | progress | delivery
+  kind        String          @default("reply")
+  quoteId     String?
+  quote       Quote?          @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  contactId   String?
+  contact     ContactMessage? @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  fromEmail   String
+  toEmail     String
+  subject     String
+  /// Texte brut uniquement : aucun HTML n'est stocké ni affiché
+  body        String
+  /// [{ id, filename, size, contentType }]
+  attachments Json?
+  /// sent | outbox (pas de SMTP configuré) | failed | received
+  status      String
+  error       String?
+  /// Identifiant de l'e-mail (en-tête Message-ID), pour relier les réponses entre elles
+  messageId   String?         @unique
+  inReplyTo   String?
+  /// Réponse du client pas encore lue dans l'admin
+  readAt      DateTime?
+
+  @@index([quoteId, createdAt])
+  @@index([contactId, createdAt])
+  @@index([direction, readAt])
+}
+
+/// Position de la dernière synchronisation de la boîte de réception (IMAP)
+model MailboxSync {
+  id          Int      @id @default(1)
+  uidValidity String
+  lastUid     Int
+  lastSyncAt  DateTime
+  lastError   String?
 }
 
 // ── Sécurité de l'espace admin ──────────────────────────────

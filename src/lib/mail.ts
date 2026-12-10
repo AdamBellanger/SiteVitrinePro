@@ -19,10 +19,22 @@ export type Mail = {
   /** « Répondre » dans la messagerie écrit à cette adresse */
   replyTo?: string;
   attachments?: { filename: string; content: Buffer; contentType?: string }[];
+  /** En-têtes de fil de discussion : les réponses du client se rattachent au bon échange */
+  messageId?: string;
+  inReplyTo?: string;
+  references?: string[];
 };
 
 /** Adresse qui reçoit les notifications (nouveau devis, nouveau message) */
 export const notifyAddress = process.env.NOTIFY_TO || site.contact.email;
+
+/** Adresse d'envoi (et de réception des réponses) */
+export const senderAddress = process.env.SMTP_USER || site.contact.email;
+
+/** Domaine utilisé pour fabriquer les identifiants d'e-mails (Message-ID) */
+export function messageIdDomain() {
+  return (process.env.SMTP_USER?.split("@")[1] ?? new URL(site.url).hostname) || "localhost";
+}
 
 export function smtpConfigured() {
   return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
@@ -62,6 +74,9 @@ export async function sendMail(mail: Mail) {
     html,
     text,
     attachments: mail.attachments,
+    messageId: mail.messageId,
+    inReplyTo: mail.inReplyTo,
+    references: mail.references,
   });
   return { delivered: true as const };
 }

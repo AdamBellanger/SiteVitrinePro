@@ -10,6 +10,7 @@ import { getAdminSession, getRequestInfo, LOGIN_PATH, requireAdmin, SECURITY_PAT
 import { PENDING_COOKIE, pendingCookieOptions, SESSION_COOKIE, sessionCookieOptions } from "@/lib/admin/cookies";
 import { alert, loginBlocked, logEvent, recordFailure, type RequestInfo } from "@/lib/admin/security-log";
 import { createPendingToken, createSession, deleteSessionByToken, verifyPendingToken } from "@/lib/admin/session";
+import { sweepOrphanAttachments } from "@/lib/client-mail/inbox";
 import { db } from "@/lib/db";
 import { quoteStatuses } from "@/lib/quote/status";
 
@@ -125,7 +126,8 @@ export async function saveQuoteNotes(_: NotesState, formData: FormData): Promise
 export async function deleteQuote(formData: FormData) {
   await requireAdmin();
   const id = idSchema.parse(formData.get("id"));
-  await db.quote.delete({ where: { id } });
+  await db.quote.delete({ where: { id } }); // e-mails supprimés en cascade
+  after(() => sweepOrphanAttachments());
   revalidatePath("/admin", "layout");
   redirect("/admin");
 }
@@ -143,6 +145,8 @@ export async function setMessageHandled(formData: FormData) {
 export async function deleteMessage(formData: FormData) {
   await requireAdmin();
   const id = idSchema.parse(formData.get("id"));
-  await db.contactMessage.delete({ where: { id } });
+  await db.contactMessage.delete({ where: { id } }); // e-mails supprimés en cascade
+  after(() => sweepOrphanAttachments());
   revalidatePath("/admin", "layout");
+  redirect("/admin/messages");
 }

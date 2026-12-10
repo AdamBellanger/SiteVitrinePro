@@ -43,7 +43,15 @@ supprimer `prisma/migrations` puis `npm run db:migrate`.
 
 - **Devis** : compteurs, filtre par statut, fiche détaillée (chiffrage, coordonnées, statut, notes privées, PDF,
   « Répondre » par e-mail, suppression pour l'effacement RGPD).
-- **Messages** : messages du formulaire de contact, à marquer comme traités ou à supprimer.
+- **Messages** : messages du formulaire de contact, avec réponse depuis l'admin.
+- **Échanges avec les clients** (fiche devis ou message) : e-mails rédigés à partir de modèles modifiables
+  (envoi du devis avec PDF, relance, lancement du projet, demande de contenus, point d'avancement avec barre de
+  progression, mise en ligne, message libre). Les réponses des clients sont relevées dans la boîte Gmail (IMAP,
+  toutes les 2 minutes) et s'affichent dans le fil, pièces jointes comprises. Seuls les e-mails des clients connus
+  sont importés ; aucun e-mail n'est modifié ni marqué comme lu dans Gmail.
+- **Acceptation en ligne** : le bouton « Accepter le devis » de l'e-mail mène à `/devis/accepter/<lien signé>`
+  (récapitulatif, CGV, nom). Le devis passe en « Accepté », le client reçoit le PDF « Bon pour accord » et vous êtes
+  prévenu. Preuve conservée : date, nom, adresse IP.
 - **Sécurité** : double authentification, changement de mot de passe, sessions ouvertes, journal de sécurité.
 
 ### Première connexion

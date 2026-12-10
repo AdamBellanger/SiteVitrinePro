@@ -1,4 +1,5 @@
 import "server-only";
+import { sweepOrphanAttachments } from "@/lib/client-mail/inbox";
 import { db } from "@/lib/db";
 
 /**
@@ -31,6 +32,8 @@ export async function purgeExpiredData(now = new Date()) {
     db.securityEvent.deleteMany({ where: { createdAt: { lt: logLimit } } }),
     db.adminSession.deleteMany({ where: { expiresAt: { lt: now } } }),
   ]);
+  // Pièces jointes des échanges supprimés en cascade
+  await sweepOrphanAttachments();
   if (quotes.count || messages.count) {
     console.info(`[rgpd] purge : ${quotes.count} devis et ${messages.count} messages de plus de ${RETENTION_YEARS_PROSPECT} ans supprimés`);
   }

@@ -6,6 +6,9 @@ import { site } from "@/content/site";
 import { formatEuro } from "@/lib/utils";
 import { formatDateFr, type QuoteView } from "./view";
 
+const dateTime = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
+const formatDateTime = (d: Date) => dateTime.format(d);
+
 /*
  * Devis PDF (A4), généré côté serveur avec @react-pdf/renderer.
  * Mêmes polices et couleurs que le site. Les mentions légales viennent de src/content/site.ts :
@@ -203,10 +206,19 @@ function QuoteDocument({ quote }: { quote: QuoteView }) {
             </Text>
           </View>
 
-          <View style={[s.block, { backgroundColor: "#ffffff", borderWidth: 0.75, borderColor: c.line, minHeight: 96 }]}>
-            <Text style={s.label}>Bon pour accord</Text>
-            <Text style={s.small}>Date, signature et mention manuscrite « Bon pour accord »</Text>
-          </View>
+          {quote.accepted ? (
+            <View style={[s.block, { backgroundColor: "#ffffff", borderWidth: 1.5, borderColor: c.primary, minHeight: 96 }]}>
+              <Text style={[s.label, { color: c.primary }]}>Bon pour accord · accepté en ligne</Text>
+              <Text style={s.small}>
+                {`Le ${formatDateTime(quote.accepted.at)}${quote.accepted.name ? ` par ${quote.accepted.name}` : ""}, après lecture du devis et acceptation des conditions générales de vente.`}
+              </Text>
+            </View>
+          ) : (
+            <View style={[s.block, { backgroundColor: "#ffffff", borderWidth: 0.75, borderColor: c.line, minHeight: 96 }]}>
+              <Text style={s.label}>Bon pour accord</Text>
+              <Text style={s.small}>Date, signature et mention manuscrite « Bon pour accord », ou acceptation en ligne</Text>
+            </View>
+          )}
         </View>
 
         {/* Pied de page */}

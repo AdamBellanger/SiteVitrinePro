@@ -1,10 +1,12 @@
-import { Inbox, Mail } from "lucide-react";
+import { Inbox, Mail, Reply } from "lucide-react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { deleteMessage, setMessageHandled } from "@/app/admin/actions";
 import { ConfirmDelete } from "@/components/admin/confirm-delete";
 import { ListSkeleton } from "@/components/admin/skeletons";
 import { SubmitButton } from "@/components/admin/submit-button";
+import { buttonStyles } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { listMessages } from "@/lib/admin/data";
 import { formatDateTime } from "@/lib/admin/format";
@@ -67,6 +69,10 @@ async function MessagesContent() {
               <p className="mt-1 text-xs text-ink-muted">Reçu le {formatDateTime(m.createdAt)}</p>
               <p className={cn("mt-4 whitespace-pre-wrap", m.handled ? "text-ink-muted" : "text-ink")}>{m.message}</p>
               <div className="mt-5 flex flex-wrap items-start gap-2 border-t border-line pt-4">
+                <Link href={`/admin/messages/${m.id}`} className={buttonStyles()}>
+                  <Reply aria-hidden="true" />
+                  {m._count.emails ? `Répondre · ${m._count.emails} échange${m._count.emails > 1 ? "s" : ""}` : "Répondre"}
+                </Link>
                 <form action={setMessageHandled}>
                   <input type="hidden" name="id" value={m.id} />
                   <input type="hidden" name="handled" value={String(!m.handled)} />

@@ -22,6 +22,7 @@ Fichier : `src/content/site.ts`
 - [ ] **Date de mise à jour des pages juridiques** (`legal.updatedAt`, ex. « 15 janvier 2027 »)
 - [ ] **E-mails** : dans le `.env` du serveur, renseignez `SMTP_USER` (votre Gmail) et `SMTP_PASS` (mot de passe d'application Google, le même principe que pour votre portfolio). Sans eux, rien ne part : les e-mails sont seulement enregistrés dans `data/outbox/`. Si vous quittez Gmail, mettez à jour `emailProvider` dans `src/app/(site)/confidentialite/page.tsx`.
 - [ ] **Espace admin** : sur le serveur, choisissez un `ADMIN_PASSWORD` long et différent de celui de développement, et générez un nouvel `ADMIN_SESSION_SECRET` (commande dans `.env.example`). À la première connexion, configurez la double authentification avec votre téléphone et rangez les 10 codes de secours dans votre gestionnaire de mots de passe.
+- [ ] **Réponses des clients dans l'admin** : avec `SMTP_USER` / `SMTP_PASS` renseignés, la relève IMAP de Gmail est automatique. Vérifiez dans Gmail (Paramètres › Transfert et POP/IMAP) que l'accès IMAP est activé. Les CGV doivent prévoir l'acceptation en ligne du devis (case à cocher + nom), c'est le cas dans la version actuelle à faire relire.
 - [ ] **Faire relire les CGV** (`src/app/(site)/cgv/page.tsx`) par un juriste ou votre CCI / chambre des métiers. Elles sont rédigées avec soin, mais une relecture est recommandée avant de signer vos premiers devis.
 
 ## 2. Vos tarifs

@@ -49,9 +49,12 @@ const sections: LegalSection[] = [
           d&apos;émission.
         </p>
         <p>
-          La commande devient ferme et définitive à réception par le Prestataire du devis daté et signé par le Client
-          (avec la mention « Bon pour accord », ou par signature électronique) <strong>et</strong> du versement de
-          l&apos;acompte prévu à l&apos;article « Modalités de paiement ».
+          La commande devient ferme et définitive à réception par le Prestataire du devis accepté par le Client{" "}
+          <strong>et</strong> du versement de l&apos;acompte prévu à l&apos;article « Modalités de paiement ». Le devis peut
+          être accepté soit en le retournant daté et signé avec la mention « Bon pour accord », soit en ligne via le lien
+          sécurisé transmis par e-mail : après affichage du récapitulatif, le Client saisit son nom, coche la case
+          d&apos;acceptation des présentes CGV et confirme. Cette acceptation vaut signature ; sa date, le nom saisi et
+          l&apos;adresse IP sont conservés comme preuve, et une confirmation est adressée au Client par e-mail.
         </p>
       </>
     ),

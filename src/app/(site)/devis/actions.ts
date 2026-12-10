@@ -5,7 +5,8 @@ import { getProjectType } from "@/config/pricing.config";
 import { site } from "@/content/site";
 import { QuoteAdminEmail } from "@/emails/quote-admin";
 import { QuoteClientEmail } from "@/emails/quote-client";
-import { notifyAddress, sendMail } from "@/lib/mail";
+import { recordAutomaticEmail, newMessageId } from "@/lib/client-mail/send";
+import { notifyAddress, senderAddress, sendMail } from "@/lib/mail";
 import { computeEstimate, hasContentStep, type Estimate } from "@/lib/pricing/engine";
 import { quotePdfFilename, renderQuotePdf } from "@/lib/quote/pdf";
 import { createQuote } from "@/lib/quote/store";
@@ -65,8 +66,11 @@ export async function submitQuote(input: QuoteRequestInput): Promise<SubmitQuote
 
   // 5. Enregistrement + numéro DEV-AAAA-NNN (dans une transaction)
   let view: QuoteView;
+  let quoteId: string;
   try {
-    view = toQuoteView(await createQuote(data, estimate));
+    const quote = await createQuote(data, estimate);
+    quoteId = quote.id;
+    view = toQuoteView(quote);
   } catch (error) {
     console.error("[devis] enregistrement impossible", error);
     return {
@@ -77,7 +81,7 @@ export async function submitQuote(input: QuoteRequestInput): Promise<SubmitQuote
 
   // 6. PDF + e-mails après la réponse : le visiteur n'attend pas. La demande étant déjà
   //    enregistrée, un e-mail en échec ne fait rien perdre (elle reste visible dans l'admin).
-  after(() => deliverQuote(view));
+  after(() => deliverQuote(quoteId, view));
   // Durées de conservation RGPD : nettoyage des anciennes demandes (au plus une fois par jour)
   after(() => purgeExpiredData().catch((error) => console.error("[rgpd] purge en échec", error)));
 
@@ -89,7 +93,7 @@ export async function submitQuote(input: QuoteRequestInput): Promise<SubmitQuote
   };
 }
 
-async function deliverQuote(quote: QuoteView) {
+async function deliverQuote(quoteId: string, quote: QuoteView) {
   let attachments: { filename: string; content: Buffer; contentType: string }[] = [];
   try {
     attachments = [{ filename: quotePdfFilename(quote), content: await renderQuotePdf(quote), contentType: "application/pdf" }];
@@ -97,13 +101,16 @@ async function deliverQuote(quote: QuoteView) {
     console.error(`[devis] ${quote.number} : génération du PDF impossible`, error);
   }
 
+  const clientSubject = `Votre devis ${quote.number} : ${quote.projectLabel}`;
+  const messageId = newMessageId();
   const results = await Promise.allSettled([
     sendMail({
       to: quote.client.email,
-      replyTo: site.contact.email,
-      subject: `Votre devis ${quote.number} : ${quote.projectLabel}`,
+      replyTo: senderAddress,
+      subject: clientSubject,
       react: QuoteClientEmail({ quote }),
       attachments,
+      messageId,
     }),
     sendMail({
       to: notifyAddress,
@@ -116,4 +123,17 @@ async function deliverQuote(quote: QuoteView) {
   results.forEach((r, i) => {
     if (r.status === "rejected") console.error(`[devis] ${quote.number} : e-mail ${i === 0 ? "client" : "notification"} en échec`, r.reason);
   });
+
+  // Historique des échanges visible dans l'admin
+  const sent = results[0];
+  await recordAutomaticEmail({
+    quoteId,
+    kind: "auto",
+    to: quote.client.email,
+    subject: clientSubject,
+    body: "Accusé de réception automatique : estimation détaillée et devis PDF envoyés au client dès sa demande.",
+    messageId,
+    status: sent.status === "rejected" ? "failed" : sent.value.delivered ? "sent" : "outbox",
+    attachments: attachments.map((a) => ({ filename: a.filename, size: a.content.length, contentType: a.contentType })),
+  }).catch((error) => console.error("[devis] historique non enregistré", error));
 }

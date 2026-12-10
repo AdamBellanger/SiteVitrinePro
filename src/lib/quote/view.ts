@@ -24,6 +24,8 @@ export type QuoteView = {
   min: number;
   max: number;
   deposit: number;
+  /** Acceptation en ligne (tampon sur le PDF) */
+  accepted: { at: Date; name: string | null } | null;
 };
 
 export function toQuoteView(quote: Quote): QuoteView {
@@ -45,6 +47,7 @@ export function toQuoteView(quote: Quote): QuoteView {
     min: quote.min,
     max: quote.max,
     deposit: quote.deposit,
+    accepted: quote.acceptedAt ? { at: quote.acceptedAt, name: quote.acceptedName } : null,
   };
 }
 

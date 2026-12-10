@@ -52,6 +52,13 @@ const sections: LegalSection[] = [
         </p>
         <h3>Formulaire de contact</h3>
         <p>Nom, adresse e-mail, sujet et message.</p>
+        <h3>Nos échanges par e-mail</h3>
+        <p>
+          Les e-mails que nous échangeons au sujet de votre demande ou de votre projet (y compris les pièces jointes que vous
+          m&apos;envoyez) sont rattachés à votre demande dans mon outil de suivi. Ils sont conservés et supprimés avec elle.
+          Si vous acceptez un devis en ligne, la date, le nom saisi et l&apos;adresse IP sont conservés comme preuve de
+          l&apos;acceptation.
+        </p>
         <h3>Données techniques</h3>
         <p>
           Votre adresse IP est utilisée de façon temporaire, en mémoire, pour protéger les formulaires contre les envois

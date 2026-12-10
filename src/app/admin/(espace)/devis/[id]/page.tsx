@@ -1,8 +1,15 @@
-import { ArrowLeft, Download, Mail, Phone } from "lucide-react";
+import { ArrowLeft, Download, Mail, PenLine, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { Suspense } from "react";
+import { EmailComposer } from "@/components/admin/email-composer";
+import { EmailThread } from "@/components/admin/email-thread";
+import { InboxSync } from "@/components/admin/inbox-sync";
+import { inboxStatus, syncInbox } from "@/lib/client-mail/inbox";
+import { quoteTemplates } from "@/lib/client-mail/templates";
+import { smtpConfigured } from "@/lib/mail";
 import { deleteQuote } from "@/app/admin/actions";
 import { ConfirmDelete } from "@/components/admin/confirm-delete";
 import { NotesForm } from "@/components/admin/notes-form";
@@ -10,9 +17,8 @@ import { DetailSkeleton } from "@/components/admin/skeletons";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { StatusSwitcher } from "@/components/admin/status-switcher";
 import { buttonStyles } from "@/components/ui/button";
-import { getQuoteForAdmin } from "@/lib/admin/data";
+import { getQuoteForAdmin, getThread } from "@/lib/admin/data";
 import { formatDateTime, formatShortDate, isPast } from "@/lib/admin/format";
-import { firstName } from "@/lib/quote/view";
 import { formatEuro } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Détail du devis" };
@@ -34,7 +40,10 @@ async function QuoteDetail({ params }: Pick<PageProps<"/admin/devis/[id]">, "par
   const q = data.view;
   const per = q.billing === "monthly" ? " / mois" : "";
   const expired = isPast(q.validUntil);
-  const mailto = `mailto:${q.client.email}?subject=${encodeURIComponent(`Votre devis ${q.number} : ${q.projectLabel}`)}&body=${encodeURIComponent(`Bonjour ${firstName(q.client.name)},\n\n`)}`;
+  const [emails, inbox] = await Promise.all([getThread({ quoteId: data.id }), inboxStatus()]);
+  // Relève des réponses en arrière-plan (au plus toutes les 2 minutes)
+  after(() => syncInbox().catch(() => {}));
+  const templates = quoteTemplates(q, { accepted: q.status === "accepte", progress: data.progress });
 
   return (
     <>
@@ -62,9 +71,9 @@ async function QuoteDetail({ params }: Pick<PageProps<"/admin/devis/[id]">, "par
             PDF du devis
             <span className="sr-only">(nouvel onglet)</span>
           </a>
-          <a href={mailto} className={buttonStyles()}>
-            <Mail aria-hidden="true" />
-            Répondre
+          <a href="#ecrire" className={buttonStyles()}>
+            <PenLine aria-hidden="true" />
+            Écrire au client
           </a>
         </div>
       </div>
@@ -124,15 +133,45 @@ async function QuoteDetail({ params }: Pick<PageProps<"/admin/devis/[id]">, "par
             </dl>
           </section>
 
-          <section aria-labelledby="message-title" className={card}>
-            <h2 id="message-title" className="text-h3">
-              Message du client
+          <section aria-labelledby="thread-title" className={card}>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="thread-title" className="text-h3">
+                Échanges
+              </h2>
+              {inbox.configured && (
+                <InboxSync
+                  status={
+                    inbox.lastError
+                      ? `Dernière relève en échec : ${inbox.lastError}`
+                      : inbox.lastSyncAt
+                        ? `Relevé le ${formatDateTime(inbox.lastSyncAt)}`
+                        : "Jamais relevé"
+                  }
+                />
+              )}
+            </div>
+            <div className="mt-4">
+              <EmailThread emails={emails} request={{ name: q.client.name, at: q.createdAt, text: q.message, label: "Demande de devis" }} />
+            </div>
+          </section>
+
+          <section id="ecrire" aria-labelledby="compose-title" className={`${card} scroll-mt-24`}>
+            <h2 id="compose-title" className="text-h3">
+              Écrire au client
             </h2>
-            {q.message ? (
-              <p className="mt-3 whitespace-pre-wrap text-ink">{q.message}</p>
-            ) : (
-              <p className="mt-3 text-ink-muted">Pas de message.</p>
-            )}
+            <p className="mt-1 text-sm text-ink-muted">
+              Sa réponse arrivera dans votre boîte mail{inbox.configured ? " et s'affichera ici automatiquement" : ""}.
+            </p>
+            <div className="mt-4">
+              <EmailComposer
+                targetType="quote"
+                targetId={data.id}
+                recipient={q.client.email}
+                templates={templates}
+                smtpReady={smtpConfigured()}
+                progress={data.progress}
+              />
+            </div>
           </section>
         </div>
 
@@ -163,6 +202,33 @@ async function QuoteDetail({ params }: Pick<PageProps<"/admin/devis/[id]">, "par
 
           <section className={card}>
             <StatusSwitcher id={data.id} status={q.status} />
+            <dl className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
+              <div className="flex justify-between gap-3">
+                <dt className="text-ink-muted">Devis envoyé</dt>
+                <dd className="text-right font-semibold text-ink">{data.sentAt ? formatDateTime(data.sentAt) : "Pas encore"}</dd>
+              </div>
+              {q.accepted && (
+                <div>
+                  <dt className="text-ink-muted">Accepté en ligne</dt>
+                  <dd className="font-semibold text-success">
+                    le {formatDateTime(q.accepted.at)}
+                    {q.accepted.name ? ` par ${q.accepted.name}` : ""}
+                    {data.acceptedIp && <span className="block text-xs font-normal text-ink-muted">Adresse IP : {data.acceptedIp}</span>}
+                  </dd>
+                </div>
+              )}
+              {data.progress != null && (
+                <div>
+                  <dt className="flex justify-between text-ink-muted">
+                    <span>Avancement du projet</span>
+                    <span className="tabular font-semibold text-ink">{data.progress} %</span>
+                  </dt>
+                  <dd className="mt-1.5 h-2 overflow-hidden rounded-full bg-primary-soft">
+                    <span className="block h-full rounded-full bg-primary" style={{ width: `${data.progress}%` }} />
+                  </dd>
+                </div>
+              )}
+            </dl>
           </section>
 
           <section className={card}>

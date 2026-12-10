@@ -3,7 +3,7 @@
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { ServiceIcon } from "@/components/service-icon";
 import { buttonStyles } from "@/components/ui/button";
 import { mainNav, primaryCta } from "@/content/navigation";
@@ -20,14 +20,14 @@ export type MegaItem = {
   price: string;
 };
 
-function isActive(pathname: string, href: string) {
+function isActive(pathname: string | null, href: string) {
+  if (pathname === null) return false;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 /** Referme un menu quand la page change (ajustement d'état pendant le rendu, motif recommandé par React). */
-function useCloseOnNavigate(setOpen: (v: boolean) => void) {
-  const pathname = usePathname();
+function useCloseOnNavigate(setOpen: (v: boolean) => void, pathname: string | null) {
   const [last, setLast] = useState(pathname);
   if (last !== pathname) {
     setLast(pathname);
@@ -36,7 +36,23 @@ function useCloseOnNavigate(setOpen: (v: boolean) => void) {
   return pathname;
 }
 
+/**
+ * L'adresse de la page n'est pas connue au pré-rendu des pages dynamiques : en attendant,
+ * l'en-tête s'affiche sans lien actif (même rendu, sans clignotement sur les pages statiques).
+ */
 export function HeaderShell({ megaItems }: { megaItems: MegaItem[] }) {
+  return (
+    <Suspense fallback={<Header megaItems={megaItems} pathname={null} />}>
+      <HeaderWithPath megaItems={megaItems} />
+    </Suspense>
+  );
+}
+
+function HeaderWithPath({ megaItems }: { megaItems: MegaItem[] }) {
+  return <Header megaItems={megaItems} pathname={usePathname()} />;
+}
+
+function Header({ megaItems, pathname }: { megaItems: MegaItem[]; pathname: string | null }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -55,7 +71,7 @@ export function HeaderShell({ megaItems }: { megaItems: MegaItem[] }) {
     >
       <div className="mx-auto flex h-18 w-full max-w-site items-center justify-between gap-4 px-5 sm:px-8">
         <Logo />
-        <DesktopNav megaItems={megaItems} />
+        <DesktopNav megaItems={megaItems} pathname={pathname} />
         <div className="flex items-center gap-2">
           <Link
             href={primaryCta.href}
@@ -69,7 +85,7 @@ export function HeaderShell({ megaItems }: { megaItems: MegaItem[] }) {
             <span className="hidden xl:inline">{primaryCta.label}</span>
             <ArrowRight className="hidden transition-transform duration-200 group-hover:translate-x-0.5 sm:block" />
           </Link>
-          <MobileMenu megaItems={megaItems} />
+          <MobileMenu megaItems={megaItems} pathname={pathname} />
         </div>
       </div>
     </header>
@@ -81,8 +97,7 @@ export function HeaderShell({ megaItems }: { megaItems: MegaItem[] }) {
 const railItem =
   "relative inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[0.95rem] font-medium transition-colors duration-200";
 
-function DesktopNav({ megaItems }: { megaItems: MegaItem[] }) {
-  const pathname = usePathname();
+function DesktopNav({ megaItems, pathname }: { megaItems: MegaItem[]; pathname: string | null }) {
   return (
     <nav aria-label="Navigation principale" className="relative hidden lg:block">
       <ul className="flex items-center gap-0.5 rounded-full border border-line bg-surface/80 p-1 shadow-xs">
@@ -91,7 +106,7 @@ function DesktopNav({ megaItems }: { megaItems: MegaItem[] }) {
           if (item.href === "/services") {
             return (
               <li key={item.href}>
-                <ServicesMenu items={megaItems} active={active} />
+                <ServicesMenu items={megaItems} active={active} pathname={pathname} />
               </li>
             );
           }
@@ -112,9 +127,9 @@ function DesktopNav({ megaItems }: { megaItems: MegaItem[] }) {
   );
 }
 
-function ServicesMenu({ items, active }: { items: MegaItem[]; active: boolean }) {
+function ServicesMenu({ items, active, pathname }: { items: MegaItem[]; active: boolean; pathname: string | null }) {
   const [open, setOpen] = useState(false);
-  useCloseOnNavigate(setOpen);
+  useCloseOnNavigate(setOpen, pathname);
   const panelId = useId();
   const wrapRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -254,9 +269,9 @@ function ServicesMenu({ items, active }: { items: MegaItem[]; active: boolean })
 
 /* ───────────────────────── Mobile ───────────────────────── */
 
-function MobileMenu({ megaItems }: { megaItems: MegaItem[] }) {
+function MobileMenu({ megaItems, pathname }: { megaItems: MegaItem[]; pathname: string | null }) {
   const [open, setOpen] = useState(false);
-  const pathname = useCloseOnNavigate(setOpen);
+  useCloseOnNavigate(setOpen, pathname);
   const [servicesOpen, setServicesOpen] = useState(false);
   const panelId = useId();
   const servicesId = useId();

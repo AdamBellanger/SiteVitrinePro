@@ -72,8 +72,8 @@ export function sha256(value: string, as?: "buffer"): string | Buffer {
   return as === "buffer" ? h.digest() : h.digest("hex");
 }
 
-export function sign(payload: string) {
-  return createHmac("sha256", deriveKey("signature")).update(payload).digest("base64url");
+export function sign(payload: string, purpose = "signature") {
+  return createHmac("sha256", deriveKey(purpose)).update(payload).digest("base64url");
 }
 
 /* ── Chiffrement (secret TOTP) ───────────────────────────── */
