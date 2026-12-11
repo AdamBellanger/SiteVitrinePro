@@ -67,7 +67,7 @@ function Header({ megaItems, pathname }: { megaItems: MegaItem[]; pathname: stri
     <header
       className={cn(
         "sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300",
-        scrolled ? "border-line bg-paper/90 shadow-xs backdrop-blur-md" : "border-transparent bg-paper",
+        scrolled ? "border-line bg-paper/95 shadow-xs" : "border-transparent bg-paper",
       )}
     >
       <div className="mx-auto flex h-18 w-full max-w-site items-center justify-between gap-4 px-5 sm:px-8">

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 /** Choix enregistré par le bouton clair/sombre, sinon réglage du système (suivi en direct). */
-const themeScript = `(function(){try{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),s=function(){var t=localStorage.getItem("theme");d.dataset.theme=t==="dark"||t==="light"?t:m.matches?"dark":"light"};s();m.addEventListener("change",s)}catch(e){}})()`;
+const themeScript = `(function(){var d=document.documentElement;try{var m=matchMedia("(prefers-color-scheme: dark)"),s=function(){var t=localStorage.getItem("theme");d.dataset.theme=t==="dark"||t==="light"?t:m.matches?"dark":"light"};s();m.addEventListener("change",s)}catch(e){}document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-theme-toggle]");if(!b)return;var t=d.dataset.theme==="dark"?"light":"dark";d.classList.add("theme-switching");d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove("theme-switching")})})})})()`;
 
 export const viewport: Viewport = {
   themeColor: [

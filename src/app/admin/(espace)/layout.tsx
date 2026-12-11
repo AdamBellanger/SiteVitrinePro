@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
       >
         Aller au contenu
       </a>
-      <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-line bg-paper/95">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 sm:px-8">
           <Link href="/admin" className="flex min-h-tap items-center gap-3">
             <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg bg-ink font-display text-paper">

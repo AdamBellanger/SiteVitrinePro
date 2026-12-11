@@ -3,6 +3,15 @@
 /* Écrans très bas (téléphone à l'horizontale) : on évite les barres fixées qui mangent la hauteur */
 @custom-variant short (@media (max-height: 30rem));
 
+/* Mode sombre choisi (bouton ou réglage du système) : dark:… suit data-theme sur <html> */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Pendant le changement de thème, tout bascule d'un coup (pas de couleurs qui glissent à des vitesses différentes) */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
 /*
  * ─────────────────────────────────────────────────────────────
  *  DESIGN TOKENS — « Atelier normand »

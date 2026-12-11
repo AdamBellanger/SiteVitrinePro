@@ -29,8 +29,8 @@ export const benefits = [
   },
   {
     icon: "gauge",
-    title: "Un site rapide, visible et à vous",
-    text: "Pensé d'abord pour le téléphone, optimisé pour Google, et entièrement à votre nom : domaine, accès et code source.",
+    title: "Un site rapide, sécurisé et à vous",
+    text: "Pensé d'abord pour le téléphone, optimisé pour Google, sécurisé (HTTPS) et hébergé en Europe. Entièrement à votre nom : domaine, accès et code source. En option, vous modifiez vos textes vous-même.",
   },
 ] as const;
 

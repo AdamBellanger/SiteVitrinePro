@@ -67,6 +67,28 @@ test.describe("pages publiques", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 
+  test("mode sombre : le bouton marche du premier coup, avant le chargement du JavaScript", async ({ page }) => {
+    // Bug corrigé : tant que la page n'était pas « hydratée » par React, le bouton était vide
+    // et le premier clic perdu. On bloque ici tout le JavaScript de Next.js pour le garantir.
+    await page.route("**/_next/static/**", (route) => (route.request().resourceType() === "script" ? route.abort() : route.continue()));
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/tarifs");
+    const toDark = page.getByRole("button", { name: "Passer en mode sombre" });
+    await expect(toDark.locator("svg:visible")).toHaveCount(1);
+    await toDark.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    const toLight = page.getByRole("button", { name: "Passer en mode clair" });
+    await expect(toLight.locator("svg:visible")).toHaveCount(1);
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("dark");
+    await toLight.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    // Un clic = un changement, pas de double bascule
+    await toDark.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await toLight.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  });
+
   test("page introuvable : code 404 et page utile", async ({ page }) => {
     const res = await page.goto("/cette-page-n-existe-pas");
     expect(res?.status()).toBe(404);

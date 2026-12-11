@@ -44,6 +44,8 @@ const nextConfig: NextConfig = {
     "/opengraph-image": ["./src/assets/og-photo.jpg", "./public/fonts/pdf/*.woff"],
     "/admin/devis/*": ["./public/fonts/pdf/*.woff"],
   },
+  // Mémoïsation automatique des composants : moins de re-rendus (configurateur, menus)
+  reactCompiler: true,
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

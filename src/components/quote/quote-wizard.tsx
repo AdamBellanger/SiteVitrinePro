@@ -290,7 +290,7 @@ function Wizard() {
             )}
 
             {/* Navigation : barre collante en bas sur mobile (avec l'estimation), simple rangée sur ordinateur */}
-            <div className="sticky bottom-0 z-20 -mx-5 mt-10 border-t border-line bg-paper/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:-mx-8 sm:px-8 short:static lg:static lg:mx-0 lg:border-t-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <div className="sticky bottom-0 z-20 -mx-5 mt-10 border-t border-line bg-paper px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-8 sm:px-8 short:static lg:static lg:mx-0 lg:border-t-0 lg:bg-transparent lg:p-0">
               {estimate && (
                 <div className="lg:hidden">
                   <button

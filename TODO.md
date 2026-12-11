@@ -51,9 +51,16 @@ Les prix ont été baissés en décembre 2026, d'après le marché : site vitrin
 - [ ] **Horaires** (`contact.hours`)
 - [x] **LinkedIn / GitHub / portfolio** (`social`)
 
-## 4. Plus tard (non bloquant)
+## 4. Avis clients (jamais de faux avis)
+
+La section « Avis » du site reste cachée tant que `src/content/testimonials.ts` est vide.
+
+- [ ] Créer la fiche **Google Business Profile** : c'est là que les premiers clients laisseront leur avis (et elle aide le référencement local)
+- [ ] Faire **1 à 3 premiers sites à prix réduit**, en échange d'un avis honnête et du droit de les montrer dans les réalisations (accord écrit du client)
+- [ ] Plus tard, à partir d'une dizaine de clients : ouvrir un profil **Trustpilot**
+
+## 5. Plus tard (non bloquant)
 
 - [ ] Déclarer le site dans **Google Search Console** et y envoyer le plan du site (`https://votre-domaine/sitemap.xml`)
-- [ ] Créer la fiche **Google Business Profile** (référencement local Rouen)
 - [ ] Choisir un outil de **statistiques respectueux** (Plausible ou Umami). Si vous l'activez, mettez à jour la rubrique « Cookies » de la politique de confidentialité.
 - [ ] Ouvrir un **compte bancaire dédié** à l'activité (obligatoire pour une micro-entreprise au-delà de 10 000 € de chiffre d'affaires annuel, deux années de suite)
