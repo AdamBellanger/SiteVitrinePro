@@ -38,7 +38,7 @@ const c = {
 };
 
 const s = StyleSheet.create({
-  page: { fontFamily: "Figtree", fontSize: 9.5, color: c.ink, paddingTop: 40, paddingBottom: 56, paddingHorizontal: 48, lineHeight: 1.45 },
+  page: { fontFamily: "Figtree", fontSize: 9.5, color: c.ink, paddingTop: 36, paddingBottom: 56, paddingHorizontal: 48, lineHeight: 1.45 },
   row: { flexDirection: "row" },
   between: { flexDirection: "row", justifyContent: "space-between" },
   display: { fontFamily: "Fraunces", fontWeight: 500, lineHeight: 1.15 },
@@ -48,12 +48,12 @@ const s = StyleSheet.create({
   logo: { width: 26, height: 26, borderRadius: 6, backgroundColor: c.ink, color: c.paper, fontFamily: "Fraunces", fontSize: 11, textAlign: "center", paddingTop: 5 },
   block: { flex: 1, padding: 12, borderRadius: 6, backgroundColor: c.paper },
   th: { fontSize: 7.5, fontWeight: 600, color: c.subtle, textTransform: "uppercase", letterSpacing: 0.8 },
-  tr: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 5, borderBottomWidth: 0.75, borderBottomColor: c.line },
+  tr: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 4, borderBottomWidth: 0.75, borderBottomColor: c.line },
   amount: { width: 90, textAlign: "right" },
   totalBox: { marginTop: 10, marginLeft: "auto", width: 250 },
   totalRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 3 },
   grand: { flexDirection: "row", justifyContent: "space-between", marginTop: 6, padding: 10, borderRadius: 6, backgroundColor: c.primary, color: "#ffffff" },
-  note: { marginTop: 14, padding: 12, borderRadius: 6, backgroundColor: c.primarySoft, color: c.ink },
+  note: { marginTop: 12, padding: 10, borderRadius: 6, backgroundColor: c.primarySoft, color: c.ink },
   // Ancré par le haut : « bottom » est mal calculé par react-pdf 4.9 (A4 = 842 pt de haut)
   footer: { position: "absolute", top: 800, left: 48, right: 48, fontSize: 7.5, color: c.subtle, borderTopWidth: 0.75, borderTopColor: c.line, paddingTop: 8 },
 });
@@ -103,7 +103,7 @@ function QuoteDocument({ quote }: { quote: QuoteView }) {
         </View>
 
         {/* Parties */}
-        <View style={[s.row, { gap: 12, marginTop: 20 }]}>
+        <View style={[s.row, { gap: 12, marginTop: 16 }]}>
           <View style={s.block}>
             <Text style={s.label}>Client</Text>
             <Text style={s.bold}>{quote.client.name}</Text>
@@ -115,12 +115,15 @@ function QuoteDocument({ quote }: { quote: QuoteView }) {
             <Text style={s.label}>Objet</Text>
             <Text style={s.bold}>{quote.projectLabel}</Text>
             <Text style={s.small}>Démarrage souhaité : {quote.deadlineLabel}</Text>
+            <Text style={s.small}>
+              {monthly ? quote.leadTime : `Réalisation : ${quote.leadTime}, une fois vos contenus réunis`}
+            </Text>
             <Text style={s.small}>{monthly ? "Abonnement mensuel, sans durée minimale" : "Prestation au forfait"}</Text>
           </View>
         </View>
 
         {/* Détail */}
-        <View style={{ marginTop: 20 }}>
+        <View style={{ marginTop: 16 }}>
           <View style={[s.between, { paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: c.ink }]}>
             <Text style={s.th}>Désignation</Text>
             <Text style={[s.th, s.amount]}>Montant</Text>
@@ -175,14 +178,14 @@ function QuoteDocument({ quote }: { quote: QuoteView }) {
           <Text>
             Établi automatiquement à partir de vos réponses au configurateur (fourchette indicative : {eur(quote.min)} à{" "}
             {eur(quote.max)}
-            {per}). Je le relis et vous confirme le montant définitif, ou un ajustement argumenté, sous 48 h ouvrées. Il ne vous
-            engage qu&apos;une fois signé.
+            {per}). Je le relis et vous confirme le montant définitif, ou un ajustement argumenté, sous 48 h ouvrées. Ce devis est
+            gratuit et ne vous engage qu&apos;une fois signé.
           </Text>
         </View>
 
         {/* Conditions et signature du client */}
-        <View style={[s.row, { gap: 16, marginTop: 14 }]} wrap={false}>
-          <View style={{ flex: 1.5 }}>
+        <View style={[s.row, { gap: 16, marginTop: 12 }]} wrap={false}>
+          <View style={{ flex: 1.8 }}>
             <Text style={s.label}>Conditions</Text>
             {(monthly
               ? [
@@ -202,21 +205,23 @@ function QuoteDocument({ quote }: { quote: QuoteView }) {
               </View>
             ))}
             <Text style={[s.small, { marginTop: 4 }]}>
-              Devis valable {pricingConfig.quoteValidityDays} jours. Conditions générales de vente : {site.url}/cgv
+              {`Devis valable ${pricingConfig.quoteValidityDays} jours. Conditions générales de vente :`}
             </Text>
+            {/* Adresse sur sa propre ligne : sinon react-pdf la coupe avec un tiret */}
+            <Text style={s.small}>{`${site.url}/cgv`}</Text>
           </View>
 
           {quote.accepted ? (
-            <View style={[s.block, { backgroundColor: "#ffffff", borderWidth: 1.5, borderColor: c.primary, minHeight: 96 }]}>
+            <View style={[s.block, { backgroundColor: "#ffffff", borderWidth: 1.5, borderColor: c.primary, minHeight: 88 }]}>
               <Text style={[s.label, { color: c.primary }]}>Bon pour accord · accepté en ligne</Text>
               <Text style={s.small}>
                 {`Le ${formatDateTime(quote.accepted.at)}${quote.accepted.name ? ` par ${quote.accepted.name}` : ""}, après lecture du devis et acceptation des conditions générales de vente.`}
               </Text>
             </View>
           ) : (
-            <View style={[s.block, { backgroundColor: "#ffffff", borderWidth: 0.75, borderColor: c.line, minHeight: 96 }]}>
+            <View style={[s.block, { backgroundColor: "#ffffff", borderWidth: 0.75, borderColor: c.line, minHeight: 88 }]}>
               <Text style={s.label}>Bon pour accord</Text>
-              <Text style={s.small}>Date, signature et mention manuscrite « Bon pour accord », ou acceptation en ligne</Text>
+              <Text style={s.small}>{"Date, signature et mention manuscrite «\u00a0Bon pour accord\u00a0», ou acceptation en ligne"}</Text>
             </View>
           )}
         </View>

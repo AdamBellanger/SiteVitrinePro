@@ -16,7 +16,7 @@ Fichier : `src/content/site.ts`
 - [ ] **SIRET** (`legal.siret`), une fois la micro-entreprise déclarée
 - [ ] **Adresse professionnelle ou de domiciliation** (`legal.address`), affichée dans les mentions légales et les CGV
 - [x] **E-mail public** : `compteproadam.bellanger@gmail.com` (celui de votre portfolio). Idéalement, passez plus tard à une adresse sur votre domaine (`contact@…`) via `NEXT_PUBLIC_CONTACT_EMAIL`
-- [ ] **Nom de domaine**, via `NEXT_PUBLIC_SITE_URL` (ex. `https://www.mon-domaine.fr`)
+- [ ] **Nom de domaine** `adambellanger.pro` : sur le serveur, `NEXT_PUBLIC_SITE_URL=https://adambellanger.pro` et `SITE_DOMAIN=adambellanger.pro` dans `.env`, plus deux enregistrements DNS de type A (`adambellanger.pro` et `www.adambellanger.pro`) vers l'IP du serveur
 - [ ] **Médiateur de la consommation** (`legal.mediator` : nom, adresse, site). Obligatoire dès qu'un particulier peut être client. Il faut adhérer à un médiateur agréé (liste officielle sur economie.gouv.fr, rubrique « médiation de la consommation »).
 - [ ] **Assurance RC Pro** (`legal.insurance` : assureur + n° de contrat). Si vous n'en avez pas, mettez `null` : la rubrique disparaît.
 - [ ] **Date de mise à jour des pages juridiques** (`legal.updatedAt`, ex. « 15 janvier 2027 »)

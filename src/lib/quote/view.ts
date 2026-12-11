@@ -12,6 +12,8 @@ export type QuoteView = {
   validUntil: Date;
   status: string;
   projectLabel: string;
+  /** Délai de réalisation indicatif du type de projet (pricing.config.ts) */
+  leadTime: string;
   deadlineLabel: string;
   budgetLabel: string | null;
   client: { name: string; email: string; phone: string | null; company: string | null };
@@ -35,6 +37,7 @@ export function toQuoteView(quote: Quote): QuoteView {
     validUntil: quote.validUntil,
     status: quote.status,
     projectLabel: getProjectType(quote.projectType as ProjectTypeId).label,
+    leadTime: getProjectType(quote.projectType as ProjectTypeId).leadTime,
     deadlineLabel: pricingConfig.deadlines.find((d) => d.id === quote.deadline)?.label ?? quote.deadline,
     budgetLabel: quote.budget ? (pricingConfig.budgets.find((b) => b.id === quote.budget)?.label ?? quote.budget) : null,
     client: { name: quote.name, email: quote.email, phone: quote.phone, company: quote.company },
