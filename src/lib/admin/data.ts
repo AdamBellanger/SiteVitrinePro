@@ -43,12 +43,6 @@ export async function listQuotes(status?: QuoteStatus) {
   });
 }
 
-/** Réponses de clients pas encore lues (devis + messages) */
-export async function countUnreadReplies() {
-  await requireAdmin();
-  return db.emailMessage.count({ where: { direction: "in", readAt: null } });
-}
-
 /** Montant des devis acceptés (prestations ponctuelles) et récurrent mensuel accepté */
 export async function getAcceptedTotals() {
   await requireAdmin();
@@ -97,9 +91,4 @@ export async function listMessages() {
     take: 500,
     include: { _count: { select: { emails: true } } },
   });
-}
-
-export async function countUnhandledMessages() {
-  await requireAdmin();
-  return db.contactMessage.count({ where: { handled: false } });
 }

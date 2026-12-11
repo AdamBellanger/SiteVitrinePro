@@ -13,6 +13,9 @@
  */
 
 :root {
+  /* Largeur du contenu : un peu plus large sur les très grands écrans */
+  --site-width: 72rem;
+
   /* Surfaces */
   --paper: #f8f6f1; /* fond principal, papier chaud */
   --surface: #ffffff; /* cartes, champs */
@@ -92,6 +95,12 @@
   color-scheme: dark;
 }
 
+@media (min-width: 2000px) {
+  :root {
+    --site-width: 78rem;
+  }
+}
+
 @theme inline {
   /* Couleurs → bg-paper, text-ink, border-line, etc. */
   --color-paper: var(--paper);
@@ -152,7 +161,7 @@
   --shadow-lg: var(--elev-lg);
 
   /* Mise en page */
-  --container-site: 72rem;
+  --container-site: var(--site-width);
   --container-prose: 42rem;
   --spacing-section: clamp(4rem, 2.75rem + 5vw, 7.5rem);
   --spacing-tap: 2.75rem; /* 44px — zone tactile minimale */
@@ -163,6 +172,12 @@
 
 @layer base {
   html {
+    /*
+     * Grands écrans (2K, 4K) : tout le site grandit proportionnellement, car tailles, espacements et
+     * largeurs sont en rem. 16 px jusqu'à 1 600 px de large, ~20 px en 2 560 px, 24 px au plus (4K).
+     * En % : le réglage de taille de police du navigateur reste respecté.
+     */
+    font-size: clamp(100%, 0.5833rem + 0.4167vw, 150%);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 5.5rem; /* ancres sous le header sticky */

@@ -170,12 +170,16 @@ survivent aux mises à jour et aux redémarrages.
 - Emplacement : **Nuremberg ou Falkenstein** (Allemagne), comme l'indique la politique de confidentialité. Un autre
   pays impose de modifier la rubrique « Hébergement » de `src/app/(site)/confidentialite/page.tsx`.
 - **Pare-feu** (Hetzner → Firewalls) : autoriser en entrée TCP 22, TCP 80, TCP 443 et UDP 443, rien d'autre.
-- Installez Docker sur le serveur :
+- Installez Docker et les mises à jour de sécurité automatiques sur le serveur :
 
   ```bash
   ssh root@IP_DU_SERVEUR
   curl -fsSL https://get.docker.com | sh
+  apt install -y unattended-upgrades && dpkg-reconfigure -plow unattended-upgrades
   ```
+
+- Connexion SSH par clé uniquement : dans `/etc/ssh/sshd_config`, vérifiez `PasswordAuthentication no`, puis
+  `systemctl restart ssh`. Sans mot de passe SSH, personne ne peut deviner un accès au serveur.
 
 ### 2. Nom de domaine
 

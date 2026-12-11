@@ -55,7 +55,7 @@ export function ProjectCard({ project, headingLevel = "h3", layout = "stacked", 
             alt={project.image.alt}
             fill
             loading={eager ? "eager" : "lazy"}
-            sizes={wide ? "(min-width: 768px) 600px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
+            sizes={wide ? "(min-width: 2200px) 800px, (min-width: 768px) 600px, 100vw" : "(min-width: 2200px) 510px, (min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
             className="object-cover object-top"
           />
         ) : (

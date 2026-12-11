@@ -41,7 +41,7 @@ function Portrait() {
     <figure className="lg:sticky lg:top-28">
       <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-surface-2">
         {photo ? (
-          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 420px, 100vw" className="object-cover" priority />
+          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 2200px) 560px, (min-width: 1024px) 420px, 100vw" className="object-cover" priority />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
             <span aria-hidden="true" className="font-display text-[7rem] leading-none text-ink/80">

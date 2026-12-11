@@ -24,11 +24,6 @@ export function rateLimit(key: string, { limit, windowMs }: { limit: number; win
   return { ok: true as const };
 }
 
-/** Remet un compteur à zéro (ex. connexion réussie : seuls les échecs consécutifs comptent). */
-export function resetRateLimit(key: string) {
-  buckets.delete(key);
-}
-
 /**
  * IP du client. Derrière Caddy / Traefik, c'est la DERNIÈRE adresse de X-Forwarded-For qui est
  * fiable (ajoutée par le reverse proxy) : les précédentes peuvent être inventées par le visiteur

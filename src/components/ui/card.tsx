@@ -1,16 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-/** Carte de base : surface blanche, bordure fine, ombre douce. */
-export function Card({ className, ...props }: ComponentProps<"div">) {
-  return (
-    <div
-      className={cn("rounded-lg border border-line bg-surface p-6 shadow-xs sm:p-7", className)}
-      {...props}
-    />
-  );
-}
-
 type BadgeTone = "neutral" | "primary" | "accent" | "success" | "warning";
 
 const badgeTones: Record<BadgeTone, string> = {
